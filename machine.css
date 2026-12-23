@@ -1,0 +1,21 @@
+.gacha{margin-top:15px;padding:14px;border:1px solid #6d624e;border-radius:11px;background:radial-gradient(ellipse at top,#574438,#202e28 80%);text-align:center}
+.machine{position:relative;width:165px;margin:0 auto;padding-bottom:55px}
+.dome{height:104px;position:relative;overflow:hidden;border:5px solid #c5ddd0;border-radius:50% 50% 15% 15%;background:linear-gradient(145deg,#c6e9d266,#365e63);box-shadow:inset 10px 4px 15px #d3ffef33}
+.dome i,.capsule{border-radius:50%;border:2px solid #fff4d7bb;background:linear-gradient(#fff7dc 0 48%,var(--tier,#e39071) 49%);box-shadow:inset -4px -4px 7px #47213540,0 3px 5px #0006}
+.dome i{position:absolute;width:38px;height:38px;left:var(--x);bottom:var(--y)}
+.dome i:nth-child(1){--x:11px;--y:1px;--tier:#ef997d}.dome i:nth-child(2){--x:39px;--y:23px;--tier:#b7db8d}.dome i:nth-child(3){--x:66px;--y:0px;--tier:#96d8ff}.dome i:nth-child(4){--x:102px;--y:7px;--tier:#ecb4ff}.dome i:nth-child(5){--x:83px;--y:32px;--tier:#f9ce7e}
+.machine-base{height:76px;margin:-1px -4px 0;position:relative;border:3px solid #f0aa80;border-radius:12px;background:linear-gradient(#da835f,#994c40);box-shadow:0 5px 0 #59322d}
+.machine-base b{position:absolute;left:25px;top:15px;width:39px;height:39px;background:#ffdb92;border:4px solid #a65341;border-radius:50%}
+.machine-base b::after{content:"";position:absolute;inset:11px -6px;background:#ffebba;border:1px solid #a65341;border-radius:7px;transform:rotate(-18deg)}
+.machine-base span{position:absolute;right:22px;bottom:4px;width:50px;height:32px;border:4px solid #ed9d76;border-radius:10px;background:#472b2a}
+.capsules{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:11px}
+.capsule{width:51px;height:51px;display:grid;place-content:center;justify-items:center;color:#312732}
+.capsule small{font-size:8px;font-weight:800}.capsule .glyph{font-size:18px}
+.rolling .dome i{animation:tumble .22s alternate infinite ease-in-out;animation-delay:-.1s}
+.rolling .machine-base b{animation:handle .48s ease-in-out}
+.rolling .capsule{animation:dispense .45s both cubic-bezier(.19,.85,.43,1.1);animation-delay:calc(320ms + var(--delay))}
+.revealed .capsule{box-shadow:0 0 15px var(--tier)}
+@keyframes tumble{to{transform:translate(16px,-22px) rotate(95deg)}}
+@keyframes handle{to{transform:rotate(360deg)}}
+@keyframes dispense{from{opacity:0;transform:translate(45px,-64px) scale(.35)}35%{opacity:1}70%{transform:translateY(5px) rotate(36deg)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.rolling .dome i,.rolling .machine-base b,.rolling .capsule{animation:none}}

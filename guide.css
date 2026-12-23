@@ -1,0 +1,22 @@
+#help{padding:0;text-align:left;max-height:92vh;max-height:92dvh;overflow:hidden}
+#help[open]{display:flex;flex-direction:column}
+#help .guideHead{padding:16px 14px 10px;flex:none}
+#help h3{margin:0 0 10px;color:#ffe1a1;font-size:19px}
+#guideNav{display:flex;gap:4px}
+#guideNav button{flex:1;min-width:0;padding:4px 0;font-size:13px;font-weight:bold}
+#guideNav [aria-pressed=true]{color:#302311;background:#f0c77a}
+#guidePages{overflow-y:auto;overscroll-behavior:contain;padding:0 14px 6px;line-height:1.5;font-size:14px}
+#help .row{display:grid;grid-template-columns:59px 1fr;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #ffffff20}
+#help .art{display:flex;align-items:center;justify-content:center;min-height:50px;font-size:27px;color:#ffdb90}
+#help .art img{width:46px;image-rendering:pixelated}
+#help .row strong{display:block;color:#ffda92;margin-bottom:3px;font-size:16px}
+#help p{margin:10px 0 3px;font-size:13px;color:#d4e7d2}
+#help .foot{flex:none;padding:10px 14px 14px;background:#152b24}
+#help .foot button{width:100%;font-weight:bold}
+#guideMachine{width:47px;height:52px}
+#guideMachine .machine{transform:scale(.28);transform-origin:top left;padding:0}
+#help .slotPreview{border:2px dashed #bcc797;border-radius:9px;display:grid;place-items:center;width:47px;height:42px;background:#19392c}
+#help .slotPreview img{width:26px}
+#help .guideBadge{font-size:16px;font-weight:bold;border:1px solid #8c885e;padding:4px;border-radius:7px}
+#guideWarn{color:#ffdf96;display:block;text-align:center;padding-bottom:7px}
+@media(max-height:620px){#help .row{padding:8px 0}#help .guideHead{padding-top:9px}}

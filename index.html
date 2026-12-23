@@ -1,0 +1,1173 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<link rel=stylesheet href="guide.css"><title>上から来るぞ！気をつけろ！2</title>
+<link rel="apple-touch-icon" sizes="180x180" href="upcome2-180.png"><link rel="icon" href="upcome2-192.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body{margin:0;background:radial-gradient(ellipse at top,#263e34,#101c1b 75%);min-height:100vh;color:#f6e9ca;font:14px system-ui;text-align:center}
+main{width:min(960px,100% - 20px);margin:8px auto}
+button,article,#stats div{color:inherit;background:#283e35;border:1px solid #61776b;border-radius:10px;font:inherit;padding:8px;min-height:42px}
+header,section,#stats{display:flex;align-items:center;gap:5px}
+#title{font-weight:bold;background:none;border:none;padding:0;text-align:left;line-height:1.25}
+i{background:#34433a;border:1px solid #75816a;border-radius:12px;color:#f0c77a;font:22px system-ui;padding:2px 7px}
+header button:last-child{margin-left:auto}
+#stats{margin:7px 0 5px;gap:4px}
+#stats div{flex:1;font-size:10px;background:#1c302b;padding:3px;color:#bcbba4;min-height:0}
+b{display:block;color:#f0c77a;font-size:14px}
+canvas{display:block;width:100%;height:auto;border:1px solid #75816a;border-radius:13px}
+article{background:#1c302b;border-color:#43574c;margin:8px 0;text-align:left}
+section{margin:8px 0}section button{flex:1;min-height:45px;padding:5px}
+.gold{background:#f0c77a;border-color:#ffe2ac;color:#281d0e;font-weight:bold}
+#msg{color:#f6e9ca;min-height:24px}
+#secret{display:none}
+#ebiRoom{text-align:center;padding:20px 14px;touch-action:manipulation}
+#ebiRoom h2{color:#ffd486;margin:0 0 6px}
+#ebiRoom button,#agency{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#ebiSlots,#ebiKeys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+#ebiSlots span,#ebiKeys button{font:bold 23px/48px monospace;height:50px;padding:0;border-radius:9px}
+#ebiSlots span{background:#10221e;border:1px solid #769083;color:#ffe1a4}
+#ebiSlots span.current{border:2px solid #ffce72}
+#ebiStatus{min-height:3.4em;font-size:15px;color:#ffe1a4;white-space:pre-line}
+#ebiRoom small{display:block;margin:12px 0}
+small{color:#bcbba4}
+dialog{width:min(410px,100% - 28px);padding:28px 20px;color:inherit;border-radius:14px;border:1px solid #a28b64;background:radial-gradient(ellipse at top,#3c5040,#172823 72%)}
+dialog::backdrop{background:#091311cc}
+dialog img{display:block;margin:0 auto 16px;border-radius:22px;box-shadow:0 10px 22px #0007}
+h2{font-size:clamp(25px,7vw,39px);line-height:1.25;letter-spacing:.04em;color:#f0c77a;margin:0 0 39px}
+nav{display:grid;gap:8px;max-width:220px;margin:auto}
+button:focus{outline:none}button:focus-visible{outline:2px solid #fff}
+[hidden]{display:none!important}
+#heading{font-size:17px;font-weight:bold}
+#msg{color:#c6c6ac;font-size:12px}
+#action{float:right;margin-left:4px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:7px}
+#cards button{text-align:left;font-size:11px;padding:5px;line-height:1.35;border-radius:8px;display:flex;flex-direction:column}
+#cards span{display:flex;align-items:center;gap:4px;font-weight:bold}
+#cards img{width:17px;height:17px;image-rendering:pixelated}
+#cards strong{font-size:13px}
+#cards small{font-size:clamp(10px,2.8vw,12px);color:#d3d3bb}
+#cards small:last-child{margin-top:auto}
+#cards button.on{outline:2px solid #ffd965;background:#544b25}
+.gacha{clear:both;cursor:pointer;--gold:#f0c77a}
+.machine-stage{height:145px}.machine{transform:scale(.61);transform-origin:center top}
+.dome i{padding:0;min-height:0}
+button:disabled{opacity:.55}
+#shop{padding:0;max-height:88dvh}
+#shopTop{position:sticky;top:0;background:#1b332d;padding:12px;border-bottom:1px solid #997e50}
+#shopTop h3{margin:0 0 6px;color:#f0c77a}
+#codeShop{margin:12px;padding:12px;border:1px solid #ac915b;border-radius:12px;background:#152d27}
+#codeShop b{color:#ffda8d;letter-spacing:2px}
+#codeShop small{display:block;margin:8px 0;line-height:1.6}
+#roster{padding:0 10px 14px}
+.item{display:flex;align-items:center;gap:6px;padding:10px 0;border-top:1px solid #526559;text-align:left}
+.item img{width:38px;image-rendering:pixelated}
+.item div{flex:1;font-size:13px}
+.item button{min-width:82px;font-size:12px}
+#rain{font-size:12px;color:#ffe5a1;margin:6px}
+#result{margin:6px auto;color:#ffdf91}
+#tools{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#tools button{font-size:clamp(11px,3vw,14px);padding:3px;min-height:46px;color:#f0c77a}
+#tools button:nth-last-child(-n+2){color:#cccaba}
+#ticketRow button{flex:none;min-height:32px;font-size:12px}
+#ticketRow{flex-wrap:wrap}
+#targets{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin:12px 0}
+#targets button{font-size:12px}
+#targets img{width:24px;vertical-align:middle}
+#erase{background:#973c39}
+#toolMsg{color:#ffd994;font-size:13px}
+#capsules .capsule img{width:30px;height:30px;image-rendering:pixelated}
+#capsules .capsule small{font-size:10px;color:#2e2017;line-height:1}
+#capsules{gap:6px}
+.machine-stage .machine{transform:scale(.73)}
+.gacha .machine-stage{height:174px}
+#music{color:#f0c77a;font-size:20px;padding:3px;min-width:37px}
+@media(max-width:365px){header button{padding:3px;font-size:12px}}
+#agency{font-size:13px;background:transparent;border:none;color:#d2dbbc;padding:6px}
+#wallBtn{font:inherit;display:block;padding:2px;flex:1;min-height:40px;color:#ffdc88;background:#354939;font-size:11px}
+#wallBtn b{font-size:13px}
+#wallDialog p{line-height:1.7}
+#roll{float:right;display:flex;align-items:center;gap:6px;margin-left:6px;padding:6px 9px;font-weight:bold;font-size:13px;color:#ffe09b;border-color:#cb9950;background:linear-gradient(135deg,#405843,#243831)}
+#roll:active{background:#546447}
+#mini{width:36px;height:40px;pointer-events:none}
+#mini .machine{transform:scale(.21);padding:0;transform-origin:top left}
+#controls:has(#start[hidden]){display:none}
+#manage{font-size:12px;color:#bcbba4;background:transparent;border:0}
+#resetBtn{color:#ffc7b7;margin:14px 0}
+#earned{background:#382f1c;color:#ffe299;border:1px solid #ce9953;border-radius:9px;padding:7px;margin:5px 0;font-weight:bold}
+#perks b{font-size:12px;margin-top:4px}
+#book{padding:14px;text-align:left}
+#book section{gap:10px;margin-bottom:12px}
+#bookCount{color:#ffda8d;font-size:14px}
+#book section button{flex:none;margin-left:auto;min-width:64px}
+#bookList{max-height:62vh;overflow:auto;overscroll-behavior:contain;display:grid;gap:8px}
+#bookList>div{display:flex;align-items:center;gap:12px;padding:10px;background:#102821;border:1px solid #466456;border-left:3px solid var(--tier);border-radius:9px}
+#bookList :is(img,canvas){width:44px;height:44px;object-fit:contain;image-rendering:pixelated;border:0;box-shadow:none;border-radius:0;margin:0}
+#bookList small{color:var(--tier);font-weight:bold;font-size:12px}
+#bookList strong{display:block;margin:2px 0}
+#bookList span{font-size:13px;color:#d1dace}
+@media(max-width:410px){header button{font-size:12px;padding:3px}}
+</style><link rel=stylesheet href=machine.css>
+<dialog id=book aria-labelledby=bookTitle>
+<section><strong id=bookTitle>取得キャラ一覧</strong><b id=bookCount></b><button autofocus onclick="$('book').close()">戻る</button></section>
+<div id=bookList></div></dialog>
+<dialog id=opening><img src=upcome2-192.png width=96 height=96 alt="">
+<h2>上から来るぞ！<br>気をつけろ！２</h2>
+<nav><button autofocus class=gold onclick="music.play(wave);$('opening').close()">はじめる</button><button onclick="openBook()">取得キャラ一覧</button><button onclick="openShop()">虹ショップ</button><button onclick="openGuide()">遊び方</button><button onclick="$('credits').showModal()">クレジット</button></nav><button id=manage onclick="$('dataMenu').showModal()">データ管理</button></dialog>
+<dialog id=dataMenu><b>データ管理</b><p>育成や解放の記録はこのブラウザに保存されています。</p><button id=resetBtn>データリセット</button><br><button autofocus onclick="this.parentNode.close()">戻る</button></dialog>
+<dialog id=restart><b>1面からやり直しますか？</b><p>今回の配置とコインは失われます。虹素材・育成Lv.・解放キャラは残ります。</p><section><button autofocus onclick="this.closest('dialog').close()">キャンセル</button><button onclick="this.closest('dialog').close();reset()">やり直す</button></section></dialog>
+<dialog id=help aria-labelledby=guideHeading>
+<div class=guideHead><h3 id=guideHeading>遊び方</h3><div id=guideNav>
+<button>基本</button><button>配置</button><button>敵</button><button>育成</button><button>特典</button></div></div>
+<div id=guidePages>
+<div>
+<div class=row><div class=art><div id=guideMachine></div></div><div><strong>① 仲間を2体選ぼう</strong>「無料で回す」→「キャラ選びへ」。5体のうち2体をタップしよう。</div></div>
+<div class=row><div class=art><span class=slotPreview>＋</span></div><div><strong>② 道のそばに置こう</strong>「配置へ」を押して、空いている「＋」を1体ずつタップ。迷ったら曲がり角の内側へ。</div></div>
+<div class=row><div class=art><img src=unit-00.png alt=""></div><div><strong>③ 「迎撃開始」で城壁を守ろう</strong>仲間は自動で攻撃。敵が城壁に着くと耐久が減り、0になると敗北！</div></div>
+<p>迎撃中はガチャを回していても敵が進みます。次のウェーブまでの5秒間も活用しよう。</p>
+</div>
+<div hidden>
+<div class=row><div class=art><span class=slotPreview><img src=unit-07.png alt=""></span></div><div><strong>動かす・交換する</strong>仲間をタップして移動先をタップ。別の仲間がいれば位置を交換できます。</div></div>
+<div class=row><div class=art><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#668595" stroke="#a0e6ff"/><circle cx="28" cy="28" r="18" fill="#a88136" stroke="#ffd763"/><image href="unit-01.png" x="14" y="14" width="28" height="28"/></svg></div><div><strong>射程をチェック</strong>選んだ仲間の黄色い円の中は威力100％。水色の円までは65％。範囲攻撃の巻き込みはその75％です。</div></div>
+<div class=row><div class=art>🔁</div><div><strong>満員でも入れ替えOK</strong>新しい仲間を置くとき、交代させたい仲間を2回タップ。売却すると配置Lv.は失われます。</div></div>
+<p>300面突破後は「GPSで適正配置」で自動配置。追加ガチャは「配置せず戻る」で見送れます。使った券やコインは戻りません。</p>
+</div>
+<div hidden>
+<div class=row><div class=art><canvas width=112 height=90></canvas></div><div><strong>歩兵 ・ 1面から</strong>最初の角を曲がると攻撃できます。密集したら大砲でまとめて迎撃！</div></div>
+<div class=row><div class=art><canvas width=112 height=90></canvas></div><div><strong>バリア兵 ・ 51面から</strong>歩兵の約1.67倍の速さ。道の40％地点の点線まで無敵なので、点線の先で待ち伏せしよう。</div></div>
+<div class=row><div class=art><canvas width=112 height=90></canvas></div><div><strong>上級兵 ・ 76面から</strong>歩兵の2.65倍の体力。城壁へのダメージも2倍です。</div></div>
+<p>金枠の強敵は10面ごと、大ボスは100面ごと。強敵戦では「スキップ ＋1」は使えません。</p>
+</div>
+<div hidden>
+<div class=row><div class=art><span class=guideBadge>Lv.99</span></div><div><strong>コインで配置Lv.アップ</strong>仲間をタップして「強化」。1体に集中するなら「一体MAX強化」、全員に配るなら「お任せ強化」。</div></div>
+<div class=row><div class=art><img src=unit-31.png alt=""></div><div><strong>大工頭でコインを増やそう</strong>撃破とクリアの報酬が増えます。複数置いても効果が一番高い1体だけが有効です。</div></div>
+<div class=row><div class=art>🎟️</div><div><strong>1面突破ごとにガチャ券1枚</strong>券がなければ30コイン。同じ仲間を引くと育成Lv.が上がり、攻撃力が5％ずつ増えます（最大Lv.6）。</div></div>
+<div class=row><div class=art>🌈</div><div><strong>次の挑戦に引き継ごう</strong>強敵撃破や敗北で虹素材を獲得。「虹ショップ」でSSR・URを解放。育成Lv.と解放状況は次回も残ります。</div></div>
+<p>コモンは全員最初から出現。SRは50・100・150・200面突破で順に解放。501面から敵の耐久が大幅に上がります。</p>
+<p>「城壁強化 ＋」で耐久を強化。城壁と配置Lv.は今回の挑戦中のみ有効です。平均Lv.は配置した仲間の平均で、目安はコモン12体の場合です。</p>
+</div>
+<div hidden id=perks>
+<div class=row><div class=art><span class=guideBadge>100面</span></div><div><strong>DPSわかる君</strong>配置枠の水色の数字は、敵1体に与える毎秒の最大ダメージの目安。1kは1,000です。<b id=p100></b></div></div>
+<div class=row><div class=art><span class=guideBadge>200面</span></div><div><strong>BPSみえる君</strong>大工頭の枠にはコイン増加率を表示。仲間をタップすると、攻撃強化で増えた分のDPSもわかります。<b id=p200></b></div></div>
+<div class=row><div class=art><span class=guideBadge>300面</span></div><div><strong>GPSできる君</strong>「GPSで適正配置」を押すと、射程と道の形に合わせて仲間を並べ替えます。<b id=p300></b></div></div>
+<p>一度クリアすれば再挑戦でも使えます。同じブラウザの保存データを消すと未取得に戻ります。</p></div>
+</div>
+<div class=foot><small id=guideWarn hidden>迎撃中です。説明を読んでいる間も敵は進みます。</small><button class=gold autofocus onclick="$('help').close()">戻る</button></div>
+</dialog>
+<dialog id=ebiRoom aria-labelledby=ebiTitle>
+<h2 id=ebiTitle>🦐 エビ部屋</h2>
+隠しコマンドを5文字入力
+<div id=ebiSlots><span></span><span></span><span></span><span></span><span></span></div>
+<div id=ebiKeys><button class=gold>A</button><button class=gold>B</button><button class=gold>C</button><button class=gold>D</button><button class=gold>E</button></div>
+<p id=ebiStatus role=status></p>
+<small id=ebiCount></small>
+<section><button id=ebiUndo>1文字消す</button><button id=ebiClear>クリア</button><button onclick="$('ebiRoom').close()">戻る</button></section>
+</dialog>
+<dialog id=credits>制作　エビエージェンシー<br>代表　ドスコイＫ<p>相棒　チャットGPT<br>相棒のマブダチ　codex<br>仮採用　カズヒロ<br>and YOU</p><p>通常戦　8-bit - Jester Battle<br>HydroGene（CC0）<br>強敵戦　8-bit Danger Strong Boss<br>HydroGene（CC0）<br>100面ごと　8bit Action Final Boss Battle / Climax<br>MintoDog（CC0）</p><button onclick="this.parentNode.close()">戻る</button></dialog>
+<dialog id=codeDialog><p id=confirmLabel></p><section><button autofocus onclick="$('codeDialog').close()">やめる</button><button class=gold id=confirmCode>交換する</button></section></dialog>
+<dialog id=shop><div id=shopTop><button style="float:right" onclick="$('shop').close()">閉じる</button><h3>🌈 虹ショップ</h3><b id=wallet></b><section><button id=convert>かけら10 → 塊1</button><button id=convertAll>全部交換</button></section><small id=shopTip></small></div>
+<div id=codeShop hidden><b>1000面クリア特典</b><div>『エビ部屋への誘い』</div><small>下のエビエージェンーを素早く5回タップで、エビ部屋に行けるぞ！<br>さらに秘密のコードを販売開始！</small><div id=codeList></div></div>
+<p>解放するとガチャに追加。ON／OFFで出現設定</p><div id=roster></div></dialog><dialog id=single><b>一体MAX強化</b>強化するキャラを選択<div id=targets></div><button onclick="this.parentNode.close()">閉じる</button></dialog>
+<dialog id=exchange><b>ストック交換所</b><p>ガチャで引いた数を貯め、解放済みURから1体を抽選。未入手を優先します。</p><div id=stocks></div><p id=info></p><section><button id=placeNow class=gold>今すぐ配置</button><button id=later onclick="this.closest('dialog').close()">閉じる</button></section></dialog>
+<dialog id=wipe><b>データリセット</b><p>このブラウザの続編の育成Lv.・最高到達面・虹素材・解放キャラ・ストック・保留中のURと現在の挑戦をすべて消します。元に戻せません。</p><section><button autofocus onclick="this.closest('dialog').close()">キャンセル</button><button id=erase>すべて消す</button></section></dialog><dialog id=dismiss><b id=who></b><p>配置Lv.は失われます。育成Lv.と解放状態は残ります。</p><section><button autofocus onclick="this.closest('dialog').close()">キャンセル</button><button id=confirmRemoval>除名する</button></section></dialog><dialog id=wallDialog><b id=wallLabel></b><p>現在耐久と最大耐久が4ずつ増加。<br>今回の挑戦中のみ有効です。</p><section><button id=wallUp class=gold></button><button onclick="this.closest('dialog').close()">閉じる</button></section></dialog><main><header><button id=music>♫</button><button id=title>上から来るぞ！<br>気をつけろ！２</button><button onclick="openBook()">図鑑</button><button onclick="openShop()">虹ショップ</button><button onclick="openGuide()">遊び方</button></header><div id=rain></div><div id=spark role=status hidden style="color:#ffe294;background:#422c17;border-radius:8px;padding:5px;font-size:13px"></div><div id=result hidden></div>
+<div id=stats><div>ステージ<b id=stage></b></div><button id=wallBtn>城壁強化 ＋<b id=life></b></button><div>コイン<b id=money></b></div><div>攻撃範囲<b id=mode></b></div></div><canvas id=c width=960 height=616></canvas>
+<div id=earned role=status hidden></div><div id=formation style="font-size:12px;color:#e6d3a4;margin:4px 0"></div><b id=live hidden></b><article><button class=gold id=action></button><button id=roll hidden><span id=mini aria-hidden=true></span>ガチャを開く</button><div id=heading></div><div id=msg></div><div style="clear:both"></div><section id=ticketRow><b id=ticketLabel></b><button id=exchangeBtn>交換所</button><button id=allTickets hidden>全部使う</button></section><div id="gacha" class="gacha" hidden>
+  <div class="machine-stage"><div class="machine" aria-hidden="true">
+    <div class="dome"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="machine-base"><b></b><span></span></div>
+    <div id="capsules" class="capsules"></div>
+  </div>
+  </div><details id=odds><summary>排出率を見る</summary>1個目の確率（同じ組の重複なし）<br>弓兵・槍兵・泥トラップ 各20%<br>大砲・狙撃兵 各15% ／ 氷の塔 10%</details></div><div id=cards hidden></div>
+<div id=training hidden><b id=summary></b><section><button class=gold id=up></button><button id=maxup>一体MAX強化</button><button id=removeUnit>除名</button></section></div>
+<section id=secret style="flex-wrap:wrap"><button onclick="pick(6)">🔴 社員A</button><button onclick="pick(7)">🔵 社員B</button><button onclick="launch(0)">カツオ出撃</button><button onclick="launch(1)">イリコ出撃</button></section>
+
+<section id=pace hidden><button id=speed>速度 ×1</button><button id=skip>スキップ ＋1</button></section>
+<section id=controls><button class=gold id=start>出陣</button></section>
+</article><div id=toolMsg role=status></div><section id=tools><button id=one>一体MAX強化</button><button id=bulk>お任せ強化</button><button id=gps>GPSで適正配置</button><button id=retry onclick="$('restart').showModal()">リトライ</button><button onclick="$('opening').querySelector('button').textContent='ゲームに戻る';$('opening').showModal()">タイトルへ</button></section><button id=agency>エビエージェンー</button></main>
+<script src="music.js?v=16"></script><script src="campaign.js?v=17"></script><script>
+const $=id=>document.getElementById(id),canvas=$('c'),g=canvas.getContext('2d'),names=['弓兵','大砲','泥トラップ','狙撃兵','氷の塔','槍兵','社員A','社員B'],colors=['#ffe659','#ff9842','#ab734d','#ffeedd','#88ddff','#ffa77c','#ff362e','#188aff']
+g.imageSmoothingEnabled=false
+const tiers=['コモン','レア','コモン','レア','激レア','コモン']
+const notes=['先頭を狙って連射','敵の群れに範囲攻撃','周囲の敵を足止め','遠くの敵を狙う','範囲攻撃で減速','近距離で素早く突く']
+const levels=Array(baseUnits.length).fill(0)
+try{
+ const saved=JSON.parse(localStorage.getItem('upcome2.levels'))
+ levels.forEach((_,i)=>{if(Number.isInteger(saved?.[i])&&saved[i]>0&&saved[i]<=6)levels[i]=saved[i]})
+}catch{}
+function train(){
+ for(const u of offer)if(baseUnits[u].tier<5)wallet.stock[baseUnits[u].tier]++
+ saveWallet()
+ for(const u of offer)levels[u]=Math.min(6,levels[u]+1)
+ try{localStorage.setItem('upcome2.levels',JSON.stringify(levels))}catch{}
+}
+const pics=baseUnits.map((unit,i)=>{
+ if(!unit)return null
+ names[i]=unit.name;tiers[i]=['コモン','レア','激レア','SR','SSR','UR'][unit.tier]
+ notes[i]=unit.note
+ colors[i]??=['#b8e4bd','#94d9ff','#ebb7ff','#ffb07d','#ffdf70','#ff8dde'][unit.tier]
+ let a=new Image;a.src=unit.sprite.split('/').pop();return a
+})
+const shrimpId=u=>u===6||u===7
+const saveKey='upcome2.rainbow.v1'
+let wallet={bits:0,gems:0,owned:[],off:[],best:0,stock:[0,0,0,0,0],pending:null},saveError=false
+try{Object.assign(wallet,JSON.parse(localStorage.getItem(saveKey)))}catch{saveError=true}
+wallet.cleared=Math.max(wallet.cleared||0,(wallet.best||0)-1)
+const milestones=[[100,'DPSわかる君'],[200,'BPSみえる君'],[300,'GPSできる君']]
+const hasPerk=n=>wallet.cleared>=n
+function showPerks(){
+ for(const [n] of milestones)$('p'+n).textContent=hasPerk(n)?'取得済み':'あと'+(n-wallet.cleared)+'面'
+ $('gps').textContent=hasPerk(300)?'GPSで適正配置':'GPS🔒300面'
+}
+showPerks()
+function saveWallet(){
+ try{localStorage.setItem(saveKey,JSON.stringify(wallet));saveError=false}catch{saveError=true}
+ showWallet()
+ if($('shop').open)shopView()
+}
+function showWallet(){
+ const label='🌈 かけら '+wallet.bits+'　💎 塊 '+wallet.gems
+ $('rain').textContent=label+'　最高 '+wallet.best+'面'+(saveError?'（保存不可）':'')
+ $('wallet').textContent=label
+}
+const srAt={17:50,18:100,19:150,20:200}
+function poolNow(){
+ return baseUnits.flatMap((u,i)=>{
+  if(!u)return []
+  if(u.tier===3&&!(wallet.cleared>=srAt[i]))return []
+  if(u.tier>=4&&(!wallet.owned.includes(i)||wallet.off.includes(i)))return []
+  return [i]
+ })
+}
+function rates(pool){
+ const available=new Set(pool.map(i=>baseUnits[i].tier))
+ const high=[3,4,5].map((t,j)=>available.has(t)?[1.5,1,.5][j]:0)
+ return [68-high.reduce((a,b)=>a+b,0),29,3,...high]
+}
+function pickCapsule(pool){
+ const weights=rates(pool)
+ let roll=Math.random()*100
+ let tier=weights.findIndex(w=>(roll-=w)<0)
+ const choices=pool.filter(i=>baseUnits[i].tier===tier)
+ return choices[Math.floor(Math.random()*choices.length)]
+}
+function odds(){
+ const pool=poolNow(),weights=rates(pool)
+ const lines=weights.map((w,t)=>{
+  const group=pool.filter(i=>baseUnits[i].tier===t)
+  if(!group.length)return ''
+  return '<p><b>'+tiers[group[0]]+' '+w+'%</b>'+group.map(i=>names[i]).join('・')+'</p>'
+ }).join('')
+ const gates=Object.entries(srAt).map(([i,n])=>names[i]+'（'+(wallet.cleared>=n?'解放済':n+'面突破')+'）').join('・')
+ $('odds').innerHTML='<summary>排出率を見る</summary>1個ごとにレアリティを抽選。同じ5個内では未抽選の同レアキャラから均等に選びます。候補が尽きた上位レアの確率はコモンに加算。'+lines+'SR解放条件<br>'+gates+'<p>SSR・URは虹ショップで解放して出現ONにしたキャラのみ。</p>'
+}
+function openShop(){
+ $('shop').showModal();shopView();$('shop').scrollTop=0
+}
+function convert(all){
+ const count=Math.min(Math.floor(wallet.bits/10),all?Infinity:1)
+ if(!count)return
+ wallet.bits-=10*count;wallet.gems+=count;saveWallet()
+}
+$('convert').onclick=()=>convert(false)
+$('convertAll').onclick=()=>convert(true)
+const codeCost=100
+wallet.codes??=[]
+function knowsCode(i){
+ return wallet.codes.includes(i)||wallet.ebi.includes(i)
+}
+function renderCodes(){
+ const list=$('codeList')
+ list.replaceChildren()
+ $('codeShop').hidden=wallet.cleared<1000
+ if(wallet.cleared<1000)return
+ ebiNames.forEach((name,i)=>{
+  const row=document.createElement('div'),label=document.createElement('div')
+  row.className='item'
+  label.textContent=name
+  row.append(label)
+  if(knowsCode(i)){
+   const code=document.createElement('b')
+   code.textContent=ebiCodes[i]
+   row.append(code)
+  }else{
+   const btn=document.createElement('button')
+   btn.className='gold'
+   btn.textContent='塊100個で交換'
+   btn.disabled=wallet.gems<codeCost
+   btn.onclick=()=>{
+    $('confirmLabel').textContent=name+'の秘密のコードを虹の塊100個で交換しますか？'
+    $('confirmCode').onclick=()=>{
+     $('codeDialog').close()
+     if(wallet.cleared<1000||wallet.gems<codeCost||knowsCode(i))return
+     wallet.gems-=codeCost
+     wallet.codes.push(i)
+     saveWallet()
+     if(saveError){
+      wallet.codes.pop()
+      wallet.gems+=codeCost
+      shopView()
+      $('shopTip').textContent='保存できなかったため交換を取り消しました'
+     }
+    }
+    $('codeDialog').showModal()
+   }
+   row.append(btn)
+  }
+  list.append(row)
+ })
+}
+function shopView(){
+ renderCodes()
+ showWallet()
+ $('convert').disabled=$('convertAll').disabled=wallet.bits<10
+ $('shopTip').textContent=run?'迎撃中も時間は進みます':'強敵撃破と挑戦終了で獲得。同じブラウザに保存'
+ $('roster').replaceChildren()
+ baseUnits.forEach((u,i)=>{
+ if(!u||u.tier<4)return
+ const cost=u.tier===4?3:10,owned=wallet.owned.includes(i),off=wallet.off.includes(i)
+ const row=document.createElement('div');row.className='item'
+ row.append(pics[i].cloneNode())
+ let info=document.createElement('div')
+ info.innerHTML='<b style="color:'+colors[i]+'">'+tiers[i]+' '+names[i]+'</b><small>'+notes[i]+'</small>'
+ let b=document.createElement('button')
+ b.textContent=owned?(off?'出現 OFF':'出現 ON'):'解放 💎'+cost
+ b.disabled=!owned&&wallet.gems<cost
+ if(!off)b.className='gold'
+ b.onclick=()=>{
+ if(!owned){if(wallet.gems<cost||wallet.owned.includes(i))return;wallet.gems-=cost;wallet.owned.push(i)}
+ else wallet.off=off?wallet.off.filter(id=>id!==i):wallet.off.concat(i)
+ saveWallet();odds()
+ }
+ row.append(info,b);$('roster').append(row)
+ })
+}
+let earnedBits,earnedGems
+function grant(bits,gems){
+ wallet.bits+=bits;wallet.gems+=gems;earnedBits+=bits;earnedGems+=gems
+ saveWallet()
+}
+function bossReward(){
+ let gems=(wave+1)%20===0?1:0,bits=gems?0:10
+ grant(bits,gems)
+ $('result').hidden=false;$('result').textContent='強敵撃破！ '+(gems?'虹の塊 ＋1':'虹のかけら ＋10')
+}
+const bg=new Image;bg.src='battlefield.png';g.scale(2,2)
+$('opening').showModal()
+let path=[[240,-20],[240,48],[443,48],[443,115],[37,115],[37,182],[443,182],[443,249],[175,249],[175,282]],len=0
+const firstCorner=path[1][1]-path[0][1]
+
+function protectedByBarrier(enemy){return enemy.barrier && enemy.d<barrierEnd}
+function targetable(enemy){return enemy.h>0 && enemy.d>firstCorner && !protectedByBarrier(enemy)}
+for(let i=1;i<path.length;i++)len+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1])
+const barrierEnd=-path[0][1]+.4*(len+path[0][1])
+const segments=path.slice(1).map(([x,y],i)=>{
+ const [ax,ay]=path[i],dx=x-ax,dy=y-ay
+ return {ax,ay,sx:Math.sign(dx),sy:Math.sign(dy),length:Math.abs(dx)+Math.abs(dy)}
+})
+function pos(d){
+ for(const s of segments){
+  if(d<=s.length)return [s.ax+s.sx*d,s.ay+s.sy*d]
+  d-=s.length
+ }
+ return path.at(-1)
+}
+let sent,blast
+let slots,en,fish,shots,hp,coin,t,n,run,end,held,src,fever,used,taps=0
+let phase,free,offer,picks,queue,timer,replace
+let wave,spawns,elapsed,tickets,speed,batch,delay,notice
+let wallLevel=1
+function capacity(){return 36+4*(wallLevel-1)}
+function wallCost(){const n=wallLevel-1;return 65+18*n+Math.floor(.95*n*n)}
+function renderWall(){
+ $('wallLabel').textContent='城壁 Lv.'+wallLevel+' / 50　耐久 '+hp+' / '+capacity()
+ $('wallUp').textContent=wallLevel===50?'最大レベル':'強化 '+wallCost()+'コイン'
+ $('wallUp').disabled=end||wallLevel===50||coin<wallCost()
+}
+$('wallBtn').onclick=()=>{renderWall();$('wallDialog').showModal()}
+$('wallUp').onclick=()=>{
+ if(end||hp<=0||wallLevel>=50||coin<wallCost())return
+ coin-=wallCost();wallLevel++;hp+=4;renderWall()
+}
+function builderBonus(a){
+ return (a.level===99?102:100)+a.level-1+Math.max(0,levels[foreman]-1)*2
+}
+function hasBlue(){return slots.some(a=>a.u===7)}
+function attackSpeed(){return hasBlue()?1.5:1}
+function incomeBonus(){
+ return slots.reduce((best,a)=>a.u===foreman?Math.max(best,builderBonus(a)):best,0)+(hasBlue()?100:0)
+}
+function payout(amount,index,bonus=incomeBonus()){
+ const scale=interpolate(index+1,[[1,1],[25,1],[50,.43],[100,.40],[500,.35],[1000,.35]])
+ return Math.floor(amount*scale*(100+bonus)/100)
+}
+function drop(a,index=wave){
+ return (1+Math.floor(Math.min(100,index)/25))*(a.boss?((index+1)%100===0?80:15):a.heavy?4:1)
+}
+function unlockStages(index){
+ const previous=wallet.cleared
+ const cleared=index+1
+ const added=Object.entries(srAt).filter(([i,n])=>previous<n&&n<=cleared).map(([i])=>'SR '+names[i])
+ if(cleared<=previous&&!added.length)return
+ wallet.cleared=Math.max(previous,cleared)
+ showPerks()
+ const earned=milestones.filter(([n])=>previous<n&&n<=cleared)
+ if(earned.length){
+  $('earned').textContent='🏆 '+earned.map(([,name])=>name).join('・')+' を永久解放！'
+  $('earned').hidden=false
+ }
+ saveWallet()
+ if(added.length){odds();toolNote(added.join('・')+' がガチャに登場！')}
+}
+function skipReward(index,list,bonus){
+ return payout(waves[index].reward,index,bonus)+list.reduce((total,a)=>total+(a.paid?0:payout(drop(a,index),index,bonus)),0)
+}
+$('speed').onclick=()=>{speed=speed===8?1:speed*2;$('speed').textContent='速度 ×'+speed}
+function refreshControls(){
+ refreshFish()
+ const active=!end&&slots.some(a=>a.u>=0)
+ $('one').disabled=$('bulk').disabled=!active||!slots.some(a=>a.u>=0&&a.level<99&&cost(a.level)<=coin)
+ $('gps').disabled=!hasPerk(300)||!active||phase==='place'||(held>=0&&!src)
+
+ $('ticketLabel').textContent='ガチャ券 '+tickets+'枚'
+ $('pace').hidden=!run&&phase!=='board'||end
+ $('skip').disabled=!run||sparkling()||(!delay&&(wave+1)%10===0)
+ $('skip').textContent=delay?'待ち時間スキップ':'スキップ ＋1'
+ $('live').hidden=!run
+ if(run)$('live').textContent=delay?notice+' ｜ 次のウェーブまで '+Math.ceil(delay)+'秒':'ウェーブ '+(wave+1)+((wave+1)%10===0?'　強敵戦 ×':'　迎撃中 ×')+speed
+ if(phase==='draw'&&!free)$('action').textContent=tickets?'券1枚で回す':'30コインで回す'
+ $('allTickets').hidden=phase!=='draw'||tickets<2
+ if(!$('allTickets').hidden)$('allTickets').textContent='全部使う（'+tickets+'枚）'
+ $('roll').disabled=end||(!tickets&&coin<30)
+ $('start').hidden=run
+}
+function finishWave(skip){
+ const reward=skip?skipReward(wave,spawns,incomeBonus()):payout(waves[wave].reward,wave)
+ unlockStages(wave)
+ coin+=reward;tickets++;en=[];shots=[]
+ if(!skip)hp=Math.min(capacity(),hp+3)
+ if(wave===waves.length-1){end=true;return}
+ delay=5
+ notice=(wave===499?'次は高耐久の敵！':skip?'スキップ':'突破')+' ＋'+reward+'コイン・券＋1'
+ refreshControls()
+}
+function advance(){
+ delay=0;$('earned').hidden=true;$('result').hidden=true;prepareWave(wave+1);music.play(wave)
+ for(const a of slots)a.cd=0
+ refreshControls()
+}
+$('skip').onclick=()=>{
+ if(!run)return
+ if(delay)advance()
+ else if(!sparkling()&&(wave+1)%10!==0)finishWave(true)
+}
+$('allTickets').onclick=()=>{if(phase==='draw'&&tickets>=2){batch=tickets;$('action').click()}}
+
+function rollSpark(list,random=Math.random){
+ if(random()>=.01)return
+ const pool=list.filter(a=>!a.boss)
+ if(!pool.length)return
+ const a=pool[Math.floor(random()*pool.length)]
+ a.spark=true
+ a.h=a.max*=30
+ a.speed*=1.5
+}
+function sparkling(){return en.some(a=>a.spark&&a.h>0)}
+function sparkHit(u,o){
+ return o.spark&&['SSR','UR'].includes(tiers[u])?.5:1
+}
+function sparkNotice(message){
+ $('spark').hidden=false
+ $('spark').textContent=message
+}
+function sparkReward(){
+ const bits=100+Math.floor(Math.random()*401)
+ grant(bits,0)
+ sparkNotice('キラキラ兵撃破！ 虹のかけら ＋'+bits)
+}
+function glitter(x,y,r){
+ const clock=performance.now()/350
+ for(let i=0;i<4;i++){
+  const angle=clock+i*Math.PI/2
+  const dx=x+Math.cos(angle)*(r+5),dy=y+Math.sin(angle)*(r+5)
+  const size=2+Math.sin(clock*3+i)
+  box(dx-size,dy-1,size*2,2,'#ffe77b')
+  box(dx-1,dy-size,2,size*2,'#fff')
+ }
+}
+function prepareWave(index){
+ fish=[];sent=[false,false];blast=null
+ wave=index;elapsed=0;n=0
+ spawns=createSpawns(index)
+ rollSpark(spawns)
+ $('spark').hidden=true
+}
+function createSpawns(index){
+ const p=waves[index]
+ return [p.left,p.right].flatMap((count,lane)=>Array.from({length:count},(_,i)=>{
+ const boss=(index+1)%10===0&&lane===(p.boss??0)&&i===count-1
+ const barrier=boss ? (index>=50&&index<75||index>=100&&(index+1)%30===20&&(index+1)%100!==0) : index>=50&&(i+lane*3)%6===2
+ const heavy=!boss&&index>=75&&(i+lane*3)%6===4
+ const h=p.hp*(boss?((index+1)%100===0?24:11):heavy?2.65:1)
+ return {time:i*p.interval+lane*.25,d:0,k:barrier?1:(heavy||(boss&&index>=75&&((index+1)%100===0||(index+1)%30!==10)))?2:0,b:boss||heavy,boss,barrier,heavy,h,max:h,
+ speed:p.speed*(boss?.65:barrier?1.5:heavy?.78:.90)}
+ })).sort((a,b)=>a.time-b.time)
+}
+function cost(l){let steps=l-1;return 20+steps*10+Math.floor(steps**2*1.65)}
+function unit(a){
+ if(shrimpId(a.u))return {damage:368,rate:.25,range:250}
+ return a.level===99&&awakened[a.u]?{...baseUnits[a.u],...awakened[a.u]}:baseUnits[a.u]
+}
+function powerAt(a,distance){
+ if(shrimpId(a.u))return 1
+ return distance<=unit(a).range*.35?1:.65
+}
+function damage(a){return (a.level===99&&awakened[a.u]?1.55:1)*unit(a).damage*(1+(a.level-1)*(shrimpId(a.u)?.65:.55))*(1+((levels[a.u]||1)-1)*.05)}
+function upgrade(max){
+ if(!src||end||phase!=='board')return
+ while(src.level<99&&coin>=cost(src.level)){
+ let price=cost(src.level);coin-=price;src.spent+=price;src.level++
+ if(!max)break
+ }
+}
+$('up').onclick=()=>upgrade(false)
+$('maxup').onclick=()=>upgrade(true)
+function baseDps(a){return damage(a)/unit(a).rate}
+function maxDps(a){return baseDps(a)*attackSpeed()*(fever?10:1)}
+function slotStat(a){
+ if(a.u===foreman)return hasPerk(200)?'+'+builderBonus(a)+'%':''
+ if(!hasPerk(100))return ''
+ const d=maxDps(a)
+ return d>=1000?+(d/1000).toFixed(1)+'k':String(+d.toFixed(1))
+}
+function renderTraining(){
+ let show=phase==='board'&&src&&src.u>=0&&!end
+ $('training').hidden=!show
+ if(!show)return
+ let price=cost(src.level),full=src.level===99
+ let label=names[src.u]+'　配置Lv.'+src.level
+ if(src.u===foreman){
+  if(hasPerk(200))label+='　コイン＋'+builderBonus(src)+'％（最大の1体のみ）'
+ }else{
+  if(src.u===7)label+='　全員の攻撃速度×1.5・コイン＋100％'
+  if(hasPerk(100))label+='　最大DPS '+maxDps(src).toFixed(1)
+  if(hasPerk(200))label+='　BPS ＋'+(maxDps(src)-baseDps(src)).toFixed(1)
+ }
+ $('summary').textContent=label
+ $('up').textContent=full?'Lv.99 MAX':'強化　'+price+'コイン'
+ $('up').disabled=$('maxup').disabled=full||coin<price
+}
+function reset(){
+ $('earned').hidden=true
+ $('toolMsg').textContent='';exchangePlacement=false
+openingDraft=false;earnedBits=earnedGems=0;showWallet();$('result').hidden=true
+tickets=1;speed=1;delay=0;$('speed').textContent='速度 ×1'
+prepareWave(0);if(run!==undefined)music.play(0)
+slots=Array.from({length:12},(_,i)=>({x:100+i%4*93,y:81.5+67*Math.floor(i/4),u:-1,cd:0,level:1,spent:0}))
+en=[];fish=[];shots=[];wallLevel=1;hp=36;coin=0;t=n=fever=0;run=end=used=false;src=null;held=-1;free=true;queue=[];clearTimeout(timer);$('start').textContent='迎撃開始';showMachine()}
+function say(s){$('msg').textContent=s}
+function pick(i){
+ if(end)return
+ src=slots.find(a=>a.u===i)
+ if(!src){queue=[i];nextUnit();return}
+ held=i;say(names[i]+'の移動・交換先をタップ')
+}
+function sell(a){return (shrimpId(a.u)?0:5)+Math.floor(a.spent/2)}
+$('removeUnit').onclick=()=>{
+ if(!src||end)return
+ $('who').textContent=names[src.u]+' Lv.'+src.level+'を除名？　＋'+sell(src)+'コイン'
+ $('dismiss').showModal()
+}
+$('confirmRemoval').onclick=()=>{
+ if(!src||end)return
+ const amount=sell(src);coin+=amount
+ Object.assign(src,{u:-1,level:1,spent:0,cd:0})
+ $('dismiss').close();board();say('除名しました　＋'+amount+'コイン')
+}
+function jumpTwenty(){
+ if(end||sparkling())return
+ const start=wave+(delay>0?1:0)
+ const dest=Math.min(start+20,Math.ceil((start+1)/100)*100-1,waves.length-1)
+ if(dest<=start){toolNote('100面ごとの大ボスはスキップできません');return}
+ const bonus=incomeBonus()
+ let total=0
+ for(let i=start;i<dest;i++)total+=skipReward(i,i===wave?spawns:createSpawns(i),bonus)
+ coin+=total;tickets+=dest-start;delay=0;en=[];shots=[]
+ prepareWave(dest)
+ for(const a of slots)a.cd=0
+ music.play(dest)
+ toolNote((dest-start)+'面スキップ　＋'+total+'コイン・券＋'+(dest-start)+'枚')
+ unlockStages(dest-1)
+ refreshControls()
+}
+const ebiCodes=['ABAAA','ABABB','EEDAC','EEDEC']
+const ebiNames=['エビ社員A','エビ社員B','カツオブシマン','イリコダシマン']
+const ebiHints=['エビエージェンーＡ級エージェント','エビエージェンーブルーエージェント','良い出汁','良い出来']
+wallet.ebi??=[]
+let ebiInput=''
+function updateSecret(){
+ const buttons=$('secret').children
+ ebiNames.forEach((_,i)=>buttons[i].hidden=!wallet.ebi.includes(i))
+ $('secret').style.display=phase==='board'&&wallet.ebi.length?'flex':'none'
+}
+function drawEbi(message){
+ Array.from($('ebiSlots').children).forEach((cell,i)=>{
+  cell.textContent=ebiInput[i]||''
+  cell.classList.toggle('current',i===ebiInput.length)
+ })
+ $('ebiStatus').textContent=message||'5文字目で自動判定。'+(run?'戦闘は進行中です。':'')
+ $('ebiCount').textContent='解放済み　'+wallet.ebi.length+'体　・　初期配置後に使用可能'
+ $('ebiUndo').disabled=$('ebiClear').disabled=!ebiInput
+}
+$('ebiClear').onclick=()=>{ebiInput='';drawEbi()}
+$('ebiUndo').onclick=()=>{ebiInput=ebiInput.slice(0,-1);drawEbi()}
+$('ebiKeys').onclick=e=>{
+ const key=e.target.closest('button')
+ if(!key)return
+ if(ebiInput.length===5)ebiInput=''
+ ebiInput+=key.textContent
+ if(ebiInput.length<5)return drawEbi()
+ const i=ebiCodes.indexOf(ebiInput)
+ if(i<0)return drawEbi('コマンドが違います。\n次の文字で入力し直せます。')
+ const known=wallet.ebi.includes(i)
+ if(!known){wallet.ebi.push(i);saveWallet();updateSecret()}
+ drawEbi(ebiNames[i]+(known?' は解放済み':' 解放！')+'\n'+(saveError?'保存できませんでした':ebiHints[i]))
+}
+let lastTap=0,tapButton=null
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button')
+ const now=event.timeStamp
+ if(button!==tapButton||now-lastTap>650)taps=0
+ tapButton=button;lastTap=now
+ if(button!==$('title')&&button!==$('agency'))return
+ if(++taps!==5)return
+ taps=0
+ if(button===$('title'))jumpTwenty()
+ else{
+  updateSecret()
+  ebiInput=''
+  drawEbi()
+  $('ebiRoom').showModal()
+ }
+},true)
+function panel(state,title,hint,label){
+phase=state
+ const pass=['choose','reveal','place'].includes(state)&&!free&&!openingDraft
+ $('cancel').hidden=!pass
+ $('cancel').textContent=state==='draw'?'戻る':exchangePlacement?'あとで配置':shrimpId(held)&&state==='place'?'配置をやめる':'配置せず戻る'
+ $('heading').textContent=title;say(hint)
+$('action').hidden=!label;$('action').textContent=label||'';$('action').disabled=false
+$('roll').hidden=state!=='board'||end;$('retry').hidden=end;$('controls').hidden=state!=='board';$('cards').hidden=state!=='choose'
+$('gacha').hidden=!['draw','rolling','reveal'].includes(state)
+updateSecret()
+}
+function showMachine(){
+odds()
+batch=1
+$('gacha').className='gacha';$('capsules').replaceChildren();$('odds').open=false
+panel('draw','ガチャ','ハンドルを回してカプセルを5個ゲット。',free?'無料で回す':tickets?'券1枚で回す':'30コインで回す')
+$('cancel').hidden=free
+}
+const cancel=document.createElement('button');cancel.id='cancel';cancel.textContent='戻る';$('gacha').after(cancel)
+function board(){
+openingDraft=false
+held=-1;src=null;replace=null
+panel('board',run?'迎撃中':'ユニット配置',run?'ガチャで仲間を追加できます。':'配置した仲間をタップしてコインでLv.99まで強化。「一体MAX強化」は所持コインで上げられるところまで強化します。仲間をタップして移動・交換できます。')
+$('start').textContent='迎撃開始'
+}
+cancel.onclick=()=>{
+ const skipped=phase!=='draw'&&!exchangePlacement&&!shrimpId(held)
+ exchangePlacement=false;queue=[];picks=[];board()
+ if(skipped)say('配置を見送りました。育成Lv.とストックは反映済みです。')
+}
+$('roll').onclick=()=>{if(end)return;if(!tickets&&coin<30)return say('30コイン必要です');src=null;held=-1;showMachine()}
+$('gacha').onclick=e=>{if(!e.target.closest('details')&&phase==='draw')$('action').click()}
+$('action').onclick=()=>{
+if(phase==='draw'){
+if(tickets>=batch)tickets-=batch
+else if(batch===1&&coin>=30)coin-=30
+else return
+cancel.hidden=true;picks=[]
+panel('rolling','ガチャ','カプセルが出てきます。','抽選中…');$('action').disabled=true
+const drawn=new Set()
+for(let round=0;round<batch;round++){
+ let pool=poolNow()
+ offer=[]
+ for(let j=0;j<5;j++){
+  let u=pickCapsule(pool)
+  pool=pool.filter(v=>v!==u);offer.push(u);drawn.add(u)
+  if(!round){
+ const ball=document.createElement('div')
+ ball.className='capsule';ball.style.setProperty('--delay',j*90+'ms')
+ ball.style.setProperty('--tier',['#acdeaa','#83ceff','#d3abff','#ffab88','#ffda69','#ff92dc'][baseUnits[u].tier])
+ const label=document.createElement('small');label.textContent=tiers[u]
+ ball.append(pics[u].cloneNode(),label);$('capsules').append(ball)
+ }
+ }
+ train()
+}
+if(batch>1){
+ const dps=u=>baseUnits[u].damage*(1+(levels[u]-1)*.05)/baseUnits[u].rate
+ const candidates=[...drawn].sort((a,b)=>baseUnits[b].tier-baseUnits[a].tier||dps(b)-dps(a))
+ offer=candidates.slice(0,2).concat(candidates.slice(2).sort((a,b)=>dps(b)-dps(a)).slice(0,2))
+ if(drawn.has(foreman)&&!offer.includes(foreman))offer.push(foreman)
+}
+$('gacha').classList.add('rolling')
+timer=setTimeout(()=>{$('gacha').className='gacha revealed';panel('reveal','カプセルが出た！',batch>1?batch*5+'体からレア度とDPSで選抜！':'5体の仲間を確認しよう。','キャラ選びへ')},1250)
+}else if(phase==='reveal'){
+let count=free||batch>1?2:1
+panel('choose','キャラ選び',batch>1?'1〜2体を選択。':'配備するキャラを'+count+'体選択。','配置へ')
+$('action').disabled=true;$('cards').replaceChildren()
+offer.forEach((u,j)=>{
+let b=document.createElement('button')
+b.innerHTML='<span style="color:'+({コモン:'#b8e4bd',レア:'#94d9ff',激レア:'#ebb7ff',SR:'#ffb07d',SSR:'#ffdf70',UR:'#ff8dde'})[tiers[u]]+'">'+tiers[u]+'</span><strong>'+names[u]+'</strong><small>'+notes[u]+'</small><small>育成Lv.'+levels[u]+'</small>'
+b.firstChild.prepend(pics[u].cloneNode())
+b.onclick=()=>{
+if(picks.includes(j))picks=picks.filter(k=>k!==j)
+else if(picks.length<count)picks.push(j)
+b.classList.toggle('on',picks.includes(j));$('action').disabled=batch>1?!picks.length:picks.length!==count
+};$('cards').append(b)})
+}else if(phase==='choose'){openingDraft=free;queue=picks.map(j=>offer[j]);free=false;src=null;nextUnit()}
+}
+function nextUnit(){
+replace=null
+if(!queue.length){board();if(pair())say('赤青連携！ 全範囲攻撃！');return}
+held=queue.shift();panel('place','ユニット配置',names[held]+'を「＋」に配置。既存枠は2回押して入れ替え。')
+}
+canvas.onclick=e=>{if(end||!['place','board'].includes(phase))return;let r=canvas.getBoundingClientRect(),a=slots.find(o=>Math.abs(o.x-(e.clientX-r.left)*480/r.width)<39&&Math.abs(o.y-(e.clientY-r.top)*308/r.height)<33.5);if(!a)return
+if(phase==='place'){
+if(a.u>=0&&replace!==a){replace=a;return say(names[a.u]+'を'+names[held]+'に交換（売却＋'+(sell(a))+'）もう一度タップ')}
+if(a.u>=0)coin+=sell(a)
+Object.assign(a,{u:held,cd:0,level:1,spent:0})
+if(exchangePlacement){wallet.pending=null;saveWallet();exchangePlacement=false}
+return nextUnit()}
+if(held<0){if(a.u>=0){src=a;held=a.u;say(names[held]+' を強化、または移動先をタップ')}return}
+if(!src)return
+for(const k of ['u','level','spent','cd'])[src[k],a[k]]=[a[k],src[k]]
+a.u=held;held=-1;src=null;say(pair()?'赤青連携！ 全範囲攻撃！':run?'配置完了！':'「迎撃開始」でスタート')}
+function pair(){return slots.some((a,i)=>i%4<3&&shrimpId(a.u)&&slots[i+1].u===13-a.u)}
+$('start').onclick=()=>{
+ if(end)return reset()
+ if(run||phase!=='board')return
+ run=true;$('heading').textContent='迎撃中';say('ガチャ・配置中も敵が進みます。')
+ refreshControls()
+}
+// Right-facing sprites. Cache once at native pixel resolution.
+function dashiSprite(rows,palette){
+ const tile=document.createElement('canvas')
+ tile.width=24;tile.height=18
+ const ctx=tile.getContext('2d')
+ rows.forEach((row,y)=>[...row].forEach((pixel,x)=>{
+  if(pixel==='.')return
+  ctx.fillStyle=palette[pixel]
+  ctx.fillRect(x,y,1,1)
+ }))
+ return tile
+}
+const ink={K:'#15213a',W:'#fffef1',S:'#bed3df',B:'#597892',N:'#273e79',A:'#4c88bd'}
+const dashi=[
+ dashiSprite([
+ '',
+ '...........KK',
+ '...........KAK',
+ 'K.....KK...KBAK',
+ 'KNK...KAKKKKKKKKKKK',
+ '.KNK..KKNNNNNNNNNNNKK',
+ '.KNNKKNNNAAAAAAAANNNAKK',
+ '..KNNNAAASSSSSSSBWWSWWBK',
+ '..KNAASSSSSSSSSSBWWKWWWK',
+ '..KNKSSWWNNNAAWWBWWWWWK',
+ '.KNK.KKBBBBWWWWWWSWWWK',
+ '.KNK...KWWWWBBBBWWWKK',
+ 'KK......KKSSWWWWWKK',
+ '..........KKKKKKK',
+ '..........KBK..KAK',
+ '..........KK....KK'
+ ],ink),
+ dashiSprite([
+ '',
+ '.............KKKKKK',
+ '..........KKKBBBBBBKK',
+ '........KKBBSSSSSWWWSK',
+ '.......KBSSWWWWSBWWKWWK',
+ 'KK....KBWWWWKKKKKSWWWK',
+ 'KSKKKKBWWKKK.....KKKK',
+ '.KBSSSWKK',
+ 'KSKKKKK........KKKKKKK',
+ 'KK...........KKBBSSSWWK',
+ '...........KKBSWSBWKWWWK',
+ '.........KKBSWWWWSWWWWK',
+ '.KK.....KBSWWKKKKKKKKK',
+ '.KSKKKKKSWKKK',
+ '..KBSSWWKK',
+ '.KSKKKKK',
+ '.KK'
+ ],ink)
+]
+dashi.forEach((tile,i)=>{
+ tile.style.cssText='display:block;width:32px;margin:auto;border:0;border-radius:0;background:transparent;image-rendering:pixelated'
+ $('secret').children[i+2].prepend(tile)
+})
+function openBook(){
+ const list=$('bookList')
+ list.replaceChildren()
+ function card(icon,name,label,note,tint){
+  const row=document.createElement('div')
+  row.style.setProperty('--tier',tint)
+  const info=document.createElement('div')
+  for(const [tag,value] of [['small',label],['strong',name],['span',note]]){
+   const el=document.createElement(tag)
+   el.textContent=value
+   info.append(el)
+  }
+  row.append(icon,info)
+  list.append(row)
+ }
+ const acquired=baseUnits.map((_,i)=>i).filter(i=>levels[i]>0&&!shrimpId(i))
+ acquired.sort((a,b)=>baseUnits[a].tier-baseUnits[b].tier)
+ for(const i of acquired){
+  const icon=pics[i].cloneNode()
+  icon.alt=''
+  card(icon,names[i],tiers[i]+'　育成Lv.'+levels[i],notes[i],
+   ['#b8e4bd','#94d9ff','#ebb7ff','#ffb07d','#ffdf70','#ff8dde'][baseUnits[i].tier])
+ }
+ ebiNames.forEach((name,i)=>{
+  if(!wallet.ebi.includes(i))return
+  const icon=document.createElement('canvas')
+  icon.width=icon.height=40
+  const ctx=icon.getContext('2d')
+  ctx.imageSmoothingEnabled=false
+  if(i<2){
+   ctx.fillStyle=colors[i+6]
+   ;['110000000','001111110','111101111','000111001','000011101','011000111','101101101','000111110'].forEach((row,y)=>[...row].forEach((v,x)=>{if(+v)ctx.fillRect(2+x*4,4+y*4,4,4)}))
+   ctx.fillStyle='black';ctx.fillRect(18,12,4,4)
+  }else ctx.drawImage(dashi[i-2],0,5,40,30)
+  card(icon,name,i<2?'コマンダー':'出撃部隊',
+   ['高火力の赤い指揮官','配置中は全員の攻撃速度×1.5・コイン＋100％','各面1回。雑魚を最大30体撃破、ボスに最大HPの15％ダメージ','各面1回。最初の敵にぶつかると15秒間足止め'][i],'#ffda8d')
+ })
+ const total=list.childElementCount
+ if(wallet.ebi.includes(2)&&wallet.ebi.includes(3)){const hint=document.createElement('small');hint.textContent='足止め中のイリコにカツオが合流すると、画面内の雑魚を一掃。ボスに最大HPの30％ダメージ、爆発での撃破コイン3倍！';list.append(hint)}
+ $('bookCount').textContent=total+'体'
+ if(!total)list.textContent='ガチャで仲間を集めよう！'
+ $('book').showModal()
+ list.scrollTop=0
+}
+function canLaunch(i){
+ return wallet.ebi.includes(i+2)&&run&&!delay&&!end&&!sent[i]&&phase==='board'
+}
+function launch(i){
+ if(!canLaunch(i))return
+ sent[i]=true
+ fish.push({i,d:len,hold:0,kills:0,hits:new Set()})
+ say(i?'煮干し大渋滞！':'鰹節粉砕突撃！')
+ refreshFish()
+}
+function refreshFish(){
+ for(const i of [0,1]){
+  const b=$('secret').children[i+2],f=fish.find(x=>x.i===i)
+  b.disabled=!canLaunch(i)
+  const label=(i?'イリコ':'カツオ')+(f?.hold?' '+Math.ceil(f.hold)+'秒':f?'出撃中':sent[i]?'済':'出撃')
+  if(b.lastChild.nodeValue!==label)b.lastChild.nodeValue=label
+ }
+}
+function moveFish(dt){
+ const stop=fish.find(f=>f.i===1),rush=fish.find(f=>f.i===0)
+ if(stop){
+  if(stop.hold>0){
+   stop.hold-=dt
+   if(stop.hold<=1e-8)stop.d=0
+  }else{
+   stop.d=Math.max(0,stop.d-195*dt)
+   const lead=en.find(a=>!a.spark&&a.h>0&&a.d>=stop.d-12)
+   if(lead){
+    stop.d=Math.min(len,lead.d+12)
+    stop.hold=15
+    say(wallet.ebi.includes(2)&&!sent[0]?'足止め中！ カツオ出撃で大爆発！':'煮干し大渋滞！ 15秒間足止め')
+   }
+  }
+  if(stop.hold>0)for(const a of en)if(!a.spark)a.d=Math.min(a.d,stop.d-12)
+ }
+ if(rush){
+  rush.d-=155*dt
+  if(stop?.hold>0&&Math.abs(rush.d-stop.d)<=12){
+   for(const a of en)if(a.h>0){
+    a.h=(a.boss||a.spark)?Math.max(0,a.h-a.max*.30):0
+    if(!a.h)a.triple=true
+   }
+   blast={at:performance.now(),xy:pos(stop.d)}
+   fish=[]
+   return
+  }
+  for(const a of en){
+   if(a.h<=0||a.d<rush.d-12||rush.hits.has(a))continue
+   rush.hits.add(a)
+   a.h=(a.boss||a.spark)?Math.max(0,a.h-a.max*.15):0
+   if(!a.h&&++rush.kills===30){rush.d=0;break}
+  }
+ }
+ fish=fish.filter(f=>f.d>0)
+}
+function tick(dt){
+t+=dt;fever=Math.max(0,fever-dt)
+if(!used&&fish.length===2&&slots.some(a=>a.u===6)&&slots.some(a=>a.u===7)){used=true;fever=10;say('究極魚介だしフィーバー！ 攻撃力10倍')}
+elapsed+=dt
+while(n<spawns.length&&elapsed>=spawns[n].time){
+ const spawned=spawns[n++]
+ en.push(spawned)
+ if(spawned.spark){
+  speed=1;$('speed').textContent='速度 ×1'
+  sparkNotice('キラキラ兵出現！ 減速・足止め無効／SSR・UR半減')
+ }
+}
+// Canvas coordinates are half the original 960px board units.
+for(const a of en)a.d+=dt*a.speed*.5*(!a.spark&&a.slow>t?.47:1)
+en.sort((a,b)=>b.d-a.d)
+moveFish(dt)
+for(const a of en){
+ a.xy=pos(a.d)
+ if(a.h>0&&a.d>=len){if(a.spark)sparkNotice('キラキラ兵が突破！ 城壁 −10');hp-=a.spark?10:a.boss?12:a.heavy?2:1;a.h=-1}
+}
+const attackStep=dt*attackSpeed()
+let all=pair()
+for(let a of slots){let u=a.u;if(u<0||u===foreman||(a.cd-=attackStep)>0)continue
+let wide=all&&shrimpId(u),stats=unit(a)
+let target=en.find(o=>{if(!targetable(o))return false
+let [x,y]=o.xy;return wide||Math.hypot(a.x-x,a.y-y)<=stats.range/2})
+if(!target){a.cd=Math.max(0,a.cd);continue}
+const [tx,ty]=pos(target.d)
+const strength=powerAt(a,Math.hypot(a.x-tx,a.y-ty))
+a.cd+=stats.rate
+for(let o of en){
+ if(!targetable(o)||(!wide&&o!==target&&(!stats.splash||Math.abs(target.d-o.d)>stats.splash/2)))continue
+ if(stats.slow&&!o.spark)o.slow=t+1.1
+ o.h=Math.max(0,o.h-sparkHit(u,o)*damage(a)*strength*(wide||o===target?1:.75)*(fever?10:1))
+ shots.push([a.x,a.y,...pos(o.d),colors[u],t+.09])
+}}
+if((wave+1)%100===0&&en.some(a=>a.boss&&a.h<=a.max*.3))music.finish()
+for(let a of en)if(a.h===0){if(a.boss)bossReward();if(a.spark)sparkReward();a.paid=true;coin+=payout(drop(a),wave)*(a.spark?100:1)*(a.triple?3:1)}
+en=en.filter(a=>a.h>0);shots=shots.filter(s=>s[5]>t)
+if(hp>0&&n===spawns.length&&!en.length){
+ finishWave(false)
+}
+if(hp<=0||end){
+ end=true;run=false;clearTimeout(timer);cancel.hidden=true
+ src=null;held=-1;queue=[];delay=0
+ for(const d of document.querySelectorAll('dialog[open]'))d.close()
+ wallet.best=Math.max(wallet.best,wave+1)
+ grant(wave+1,hp>0?5:0)
+ $('result').hidden=false
+ $('result').textContent='今回の合計　🌈 ＋'+earnedBits+'　💎 ＋'+earnedGems
+ panel('board',hp<=0?'城壁陥落！ '+(wave+1)+'面到達':'1000面クリア！',hp>0?'虹ショップで秘密のコードを交換できます！':'虹ショップで仲間を永久解放できます。')
+ $('start').textContent='もう一度'
+}}
+
+function box(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function line(p,w,c){g.beginPath();p.forEach(([x,y])=>g.lineTo(x,y));g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function txt(x,y,s,c='white',size=14){g.font='bold '+size+'px sans-serif';g.textAlign='center';g.fillStyle=c;g.fillText(s,x,y)}
+function shrimp(x,y,u){['110000000','001111110','111101111','000111001','000011101','011000111','101101101','000111110'].forEach((row,j)=>[...row].forEach((v,i)=>{if(+v)box(x-18+i*4,y-17+j*4,4,4,colors[u])}));box(x-2,y-9,4,4,'black')}
+function draw(){
+box(0,0,480,308,'#324f39')
+if(bg.naturalWidth){
+g.drawImage(bg,0,0,480,308)
+for(let x of [157,275])g.drawImage(bg,404,0,90,512,x,0,45,256)
+}
+line(path,29,'#473e30');line(path,25,'#947959')
+for(let d=22;d<len;d+=8){let [x,y]=pos(d);box(x+Math.sin(d)*9,y+Math.cos(d)*9,3,2,'#b49872')}
+if(wave>=50){
+ const [x,y]=pos(barrierEnd),mark=[[x,y-14],[x,y+14]]
+ g.save();g.setLineDash([4,3]);line(mark,4,'#293223');line(mark,2,'#ffeb88');g.restore()
+}
+if(bg.naturalWidth)g.drawImage(bg,140,510,680,106,70,255,340,53)
+if(src&&src.u>=0&&src.u!==foreman&&phase==='board'){
+ g.save()
+ for(const f of shrimpId(src.u)?[.5]:[.5,.35]){
+ g.beginPath();g.arc(src.x,src.y,unit(src).range*f,0,Math.PI*2)
+ g.fillStyle=f===.5?'#a0e6ff22':'#ffdb6638';g.fill()
+ g.strokeStyle=f===.5?'#bdf3ff':'#ffd763';g.lineWidth=1.5;g.stroke()
+ }
+ g.restore()
+}
+for(let a of slots){let {x,y,u}=a;const stat=u>=0?slotStat(a):"",w=stat?72:50;g.beginPath();g.roundRect(x-w/2,y-18,w,36,9);g.fillStyle=u<0?'#142d2690':'#203933';g.fill();g.strokeStyle=(src===a||replace===a)?'#ffe463':u<0?'#b0bb91':'#fff3d6';g.lineWidth=2;g.setLineDash(u<0?[6,5]:[]);g.stroke();g.setLineDash([])
+if(u<0)txt(x,y+9,'＋','#fff8cf',24);else if(pics[u]?.naturalWidth)g.drawImage(pics[u],stat?x-32:x-11,stat?y-11:y-18,22,22);else if(shrimpId(u)){g.save();g.translate(stat?x-21:x,stat?y:y-6);g.scale(.6,.6);shrimp(0,0,u);g.restore()}
+if(u>=0){
+ txt(stat?x+11:x,stat?y-2:y+14,'Lv.'+a.level,'#ffe1a4',12)
+ if(stat)txt(x+11,y+12,stat,u===foreman?'#ffe081':'#8deaff',12)
+}}
+// Draw bosses last so their faces stay visible in a crowd.
+for(const bossLayer of [false,true])for(const a of en){
+ if(a.boss!==bossLayer)continue
+ const [px,y]=pos(a.d),r=a.boss?15:a.spark?10:[3.5,5,9][a.k]
+ const x=px+Math.sin(t*(a.boss?6:[10,14,8][a.k])+a.time*17)*(a.boss?1.6:1)
+ g.fillStyle='#252d2388';g.fillRect(x-r,y+r*.56,2*r,r)
+ g.fillStyle=a.spark?'hsl('+performance.now()/5%360+',95%,65%)':['#52dbff','#ffda14','#ff524c'][a.k];g.beginPath()
+ if(!a.k)g.arc(x,y,r,0,Math.PI*2)
+ else if(a.k===1){g.moveTo(x-r,y-r);g.lineTo(x+r,y-r);g.lineTo(x,y+r);g.closePath()}
+ else g.rect(x-r,y-r,2*r,2*r)
+ g.fill()
+ if(a.spark){g.strokeStyle="#fff1a3";g.lineWidth=2;g.stroke();glitter(x,y,r)}
+ else if(a.boss||a.k){g.lineWidth=a.boss?2:1;g.strokeStyle=a.boss?'#ffdd54':'#282438';g.stroke()}
+ if(protectedByBarrier(a)){
+  g.beginPath();g.arc(x,y,a.boss?23:8,0,2*Math.PI);g.fillStyle='#fff18844';g.fill();g.strokeStyle='#fff8af';g.lineWidth=1.5;g.stroke()
+ }
+ const face=y-(a.k===1?.36:.08)*r,w=r*(a.k===1?.57:.73)
+ g.fillStyle='#101421';g.fillRect(x-w,face-r*.31,2*w,r*.62)
+ g.fillStyle='#fff8cb'
+ for(const dx of [-.75,.23])g.fillRect(x+w*dx,face-r*.16,w*.52,r*.33)
+ if(targetable(a)&&(a.boss||a.h<a.max))box(x-r,y-r-4,2*r*a.h/a.max,a.boss?2.5:1.5,'#a21c34')
+}
+for(let [x,y,X,Y,c] of shots)line([[x,y],[X,Y]],3,c)
+for(let f of fish){
+ const [x,y]=pos(f.d),[nextX]=pos(Math.max(0,f.d-3))
+ g.save()
+ g.translate(Math.round(x),Math.round(y))
+ if(nextX<x)g.scale(-1,1)
+ g.drawImage(dashi[f.i],-12,-9)
+ g.restore()
+ box(x-10,y-14,20,3,'#121923')
+ box(x-10,y-14,20*(f.i?(f.hold||15)/15:1-f.kills/30),2,f.i?'#92edff':'#ffca65')
+}
+if(blast){
+ const p=(performance.now()-blast.at)/1350
+ if(p>=1)blast=null
+ else{
+  g.save()
+  g.globalAlpha=1-p
+  g.beginPath();g.arc(...blast.xy,15+560*p,0,Math.PI*2)
+  g.strokeStyle='#ffdd85';g.lineWidth=7;g.stroke()
+  g.restore()
+  box(0,28,480,26,'#743414')
+  txt(240,47,'濃厚魚介だし大爆発！！ 撃破コイン×3','#fff3b6',16)
+ }
+
+}
+if(fever){box(0,0,480,27,'#861942');txt(240,19,'究極魚介だしフィーバー ×10　'+Math.ceil(fever)+'秒','#fff784',16)}
+renderTraining();refreshControls()
+const deployed=slots.filter(a=>a.u>=0)
+const mean=deployed.reduce((sum,a)=>sum+a.level,0)/(deployed.length||1)
+const goal=Math.min(500,Math.ceil((wave+1)/100)*100)
+$('formation').textContent=deployed.length+'体　平均Lv.'+mean.toFixed(1)+(wave<500?'　'+goal+'面の目安 Lv.'+recommended(goal):'　後半戦')
+$('stage').textContent=(wave+1)+' / 1000'
+$('life').textContent=Math.max(0,hp)+' / '+capacity()
+if($('wallDialog').open)renderWall()
+$('money').textContent=coin
+const boostPct=incomeBonus()
+$('money').parentNode.firstChild.nodeValue=hasPerk(200)&&boostPct?'コイン＋'+boostPct+'%':'コイン'
+$('mode').textContent=pair()?'全範囲':'通常'}
+$('opening').addEventListener('close',()=>taps=0)
+let openingDraft=false,exchangePlacement=false
+const toolNote=msg=>$('toolMsg').textContent=msg
+function boost(a){
+ let price=cost(a.level)
+ if(a.level>=99||price>coin)return false
+ coin-=price;a.spent+=price;a.level++;return true
+}
+$('bulk').onclick=()=>{
+ const before=coin
+ while(true){
+ const a=slots.filter(o=>o.u>=0&&o.level<99).sort((a,b)=>a.level-b.level)[0]
+ if(!a||!boost(a))break
+ }
+ toolNote('均等に強化しました　−'+(before-coin)+'コイン')
+}
+$('one').onclick=()=>{
+ $('targets').replaceChildren()
+ slots.forEach((a,i)=>{
+ if(a.u<0)return
+ let level=a.level,total=0
+ while(level<99&&total+cost(level)<=coin)total+=cost(level++)
+ const btn=document.createElement('button')
+ if(pics[a.u])btn.append(pics[a.u].cloneNode())
+ btn.append((i+1)+' '+names[a.u],document.createElement('br'),'Lv.'+a.level+' → '+level+'（'+total+'）')
+ btn.disabled=!total
+ btn.onclick=()=>{
+ const before=coin
+ while(a.level<level&&boost(a)){}
+ toolNote(names[a.u]+' Lv.'+a.level+'　−'+(before-coin)+'コイン')
+ $('single').close()
+ }
+ $('targets').append(btn)
+ })
+ $('single').showModal()
+}
+$('gps').onclick=()=>{
+ if(!hasPerk(300)||end||phase==='place')return
+ const available=slots.filter(a=>!(a.level===99&&awakened[a.u]))
+ const units=available.filter(a=>a.u>=0).map(({u,level,cd,spent})=>({u,level,cd,spent}))
+ if(!units.length)return toolNote('対象のキャラがいません')
+ const samples=[]
+ for(let d=firstCorner+1;d<len;d+=6)samples.push(pos(d))
+ const exposure=samples.map(()=>0)
+ const open=new Set(available)
+ const fixed=slots.filter(a=>!open.has(a))
+ const covers=(a,b)=>samples.map(([x,y])=>Math.hypot(a.x-x,a.y-y)<=unit(b).range/2)
+ for(const a of fixed)covers(a,a).forEach((hit,i)=>{if(hit)exposure[i]++})
+ for(const a of open)Object.assign(a,{u:-1,level:1,cd:0,spent:0})
+ units.sort((a,b)=>damage(b)/unit(b).rate-damage(a)/unit(a).rate)
+ for(const b of units){
+ let best,score=-1,mask
+ for(const a of open){
+ const hits=covers(a,b)
+ let value=0
+ hits.forEach((hit,i)=>{if(hit)value+=powerAt(b,Math.hypot(a.x-samples[i][0],a.y-samples[i][1]))*(wave>=50&&firstCorner+1+i*6>=barrierEnd?1.5:1)/(1+exposure[i])})
+ if(shrimpId(b)&&slots.some(o=>o.u===13-b.u&&o.y===a.y&&Math.abs(o.x-a.x)===93))value+=10000
+ if(value>score){score=value;best=a;mask=hits}
+ }
+ Object.assign(best,b);open.delete(best)
+ mask.forEach((hit,i)=>{if(hit)exposure[i]++})
+ }
+ src=null;held=-1;toolNote('GPSで'+units.length+'体を再配置しました')
+}
+function renderExchange(){
+ const rates=[1000,800,600,500,250]
+ const eligible=wallet.owned.filter(i=>baseUnits[i]?.tier===5)
+ const pending=wallet.pending!==null
+ $('stocks').replaceChildren()
+ rates.forEach((rate,i)=>{
+ let row=document.createElement('section'),b=document.createElement('button')
+ b.textContent=['コモン','レア','激レア','SR','SSR'][i]+'　'+wallet.stock[i]+' / '+rate+'　交換'
+ b.disabled=pending||!eligible.length||wallet.stock[i]<rate
+ b.onclick=()=>{
+ if(wallet.pending!==null||wallet.stock[i]<rate)return
+ const fresh=eligible.filter(u=>!levels[u]),pool=fresh.length?fresh:eligible
+ const u=pool[Math.floor(Math.random()*pool.length)]
+ wallet.pending=u;wallet.stock[i]-=rate;levels[u]=Math.min(6,levels[u]+1)
+ saveWallet()
+ try{localStorage.setItem('upcome2.levels',JSON.stringify(levels))}catch{}
+ renderExchange()
+ }
+ row.append(b);$('stocks').append(row)
+ })
+ $('placeNow').hidden=!pending
+ $('placeNow').disabled=phase!=='board'||end||exchangePlacement
+ $('later').textContent=pending?'あとで配置':'閉じる'
+ $('info').textContent=pending?'UR '+names[wallet.pending]+($('placeNow').disabled?'　通常の配置画面で受け取れます':''):eligible.length?'交換可能になるとボタンが点灯します':'虹ショップでURを解放してください'
+}
+$('exchangeBtn').onclick=()=>{renderExchange();$('exchange').showModal()}
+$('placeNow').onclick=()=>{
+ if(wallet.pending===null||phase!=='board'||end)return
+ $('exchange').close();src=null;exchangePlacement=true;queue=[wallet.pending];nextUnit()
+}
+$('resetBtn').onclick=()=>$('wipe').showModal()
+$('erase').onclick=()=>{
+ try{localStorage.removeItem(saveKey);localStorage.removeItem('upcome2.music');localStorage.removeItem('upcome2.levels');location.reload()}
+ catch{toolNote('保存データを消去できませんでした');$('wipe').close()}
+}
+const miniature=document.querySelector('#gacha .machine').cloneNode(true)
+miniature.querySelector('.capsules').remove()
+$('mini').append(miniature)
+reset()
+let last=performance.now()
+function frame(now){
+ const real=Math.min(.1,(now-last)/1000)
+ last=now
+ if(run&&delay>0){
+  delay=Math.max(0,delay-real)
+  if(!delay)advance()
+ }else if(run){
+  let dt=real*speed
+  while(run&&!delay&&dt>0){
+   const step=Math.min(dt,1/60)
+   tick(step);dt-=step
+  }
+ }
+ draw();requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+</script><script src="guide.js"></script></html>
