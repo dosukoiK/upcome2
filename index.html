@@ -161,7 +161,7 @@ button:disabled{opacity:.55}
 <small id=ebiCount></small>
 <section><button id=ebiUndo>1文字消す</button><button id=ebiClear>クリア</button><button onclick="$('ebiRoom').close()">戻る</button></section>
 </dialog>
-<dialog id=credits>制作　エビエージェンシー<br>代表　ドスコイＫ<p>相棒　チャットGPT<br>相棒のマブダチ　codex<br>仮採用　カズヒロ<br>and YOU</p><p>通常戦　8-bit - Jester Battle<br>HydroGene（CC0）<br>強敵戦　8-bit Danger Strong Boss<br>HydroGene（CC0）<br>100面ごと　8bit Action Final Boss Battle / Climax<br>MintoDog（CC0）</p><button onclick="this.parentNode.close()">戻る</button></dialog>
+<dialog id=credits>制作　エビエージェンシー<br>代表　ドスコイＫ<p>相棒　チャットGPT<br>相棒のマブダチ　codex<br>仮採用　カズヒロ<br>テストプレイ　DT　山本<br>and YOU</p><p>通常戦　8-bit - Jester Battle<br>HydroGene（CC0）<br>強敵戦　8-bit Danger Strong Boss<br>HydroGene（CC0）<br>100面ごと　8bit Action Final Boss Battle / Climax<br>MintoDog（CC0）</p><button onclick="this.parentNode.close()">戻る</button></dialog>
 <dialog id=codeDialog><p id=confirmLabel></p><section><button autofocus onclick="$('codeDialog').close()">やめる</button><button class=gold id=confirmCode>交換する</button></section></dialog>
 <dialog id=shop><div id=shopTop><button style="float:right" onclick="$('shop').close()">閉じる</button><h3>🌈 虹ショップ</h3><b id=wallet></b><section><button id=convert>かけら10 → 塊1</button><button id=convertAll>全部交換</button></section><small id=shopTip></small></div>
 <div id=codeShop hidden><b>1000面クリア特典</b><div>『エビ部屋への誘い』</div><small>下のエビエージェンーを素早く5回タップで、エビ部屋に行けるぞ！<br>さらに秘密のコードを販売開始！</small><div id=codeList></div></div>
@@ -205,6 +205,22 @@ const pics=baseUnits.map((unit,i)=>{
  colors[i]??=['#b8e4bd','#94d9ff','#ebb7ff','#ffb07d','#ffdf70','#ff8dde'][unit.tier]
  let a=new Image;a.src=unit.sprite.split('/').pop();return a
 })
+const frameColors={激レア:'#cf91ff',SR:'#ff8649',SSR:'#ffda44',UR:'#ff7cd6'}
+const spectrum=['#ff637a','#ff9a41','#ffea57','#5aff9f','#48dcff','#9d8bff','#ff78da']
+function frameCard(el,tier){
+ if(!frameColors[tier])return
+ el.style.border='2px solid '+frameColors[tier]
+ if(tier==='UR'){
+  el.style.borderColor='transparent'
+  el.style.background='linear-gradient(#17322c,#17322c) padding-box,linear-gradient(115deg,'+spectrum.join(',')+') border-box'
+ }
+}
+function frameStroke(tier,x,y,w){
+ if(tier!=='UR')return frameColors[tier]||'#fff3d6'
+ const gradient=g.createLinearGradient(x-w/2,y-14,x+w/2,y+14)
+ spectrum.forEach((color,i)=>gradient.addColorStop(i/(spectrum.length-1),color))
+ return gradient
+}
 const shrimpId=u=>u===6||u===7
 const saveKey='upcome2.rainbow.v1'
 let wallet={bits:0,gems:0,owned:[],off:[],best:0,stock:[0,0,0,0,0],pending:null},saveError=false
@@ -718,6 +734,7 @@ $('action').disabled=true;$('cards').replaceChildren()
 offer.forEach((u,j)=>{
 let b=document.createElement('button')
 b.innerHTML='<span style="color:'+({コモン:'#b8e4bd',レア:'#94d9ff',激レア:'#ebb7ff',SR:'#ffb07d',SSR:'#ffdf70',UR:'#ff8dde'})[tiers[u]]+'">'+tiers[u]+'</span><strong>'+names[u]+'</strong><small>'+notes[u]+'</small><small>育成Lv.'+levels[u]+'</small>'
+frameCard(b,tiers[u])
 b.firstChild.prepend(pics[u].cloneNode())
 b.onclick=()=>{
 if(picks.includes(j))picks=picks.filter(k=>k!==j)
@@ -811,6 +828,7 @@ function openBook(){
  function card(icon,name,label,note,tint){
   const row=document.createElement('div')
   row.style.setProperty('--tier',tint)
+  frameCard(row,label.split('　')[0])
   const info=document.createElement('div')
   for(const [tag,value] of [['small',label],['strong',name],['span',note]]){
    const el=document.createElement(tag)
@@ -984,7 +1002,13 @@ if(src&&src.u>=0&&src.u!==foreman&&phase==='board'){
  }
  g.restore()
 }
-for(let a of slots){let {x,y,u}=a;const stat=u>=0?slotStat(a):"",w=stat?72:50;g.beginPath();g.roundRect(x-w/2,y-18,w,36,9);g.fillStyle=u<0?'#142d2690':'#203933';g.fill();g.strokeStyle=(src===a||replace===a)?'#ffe463':u<0?'#b0bb91':'#fff3d6';g.lineWidth=2;g.setLineDash(u<0?[6,5]:[]);g.stroke();g.setLineDash([])
+for(let a of slots){let {x,y,u}=a;const stat=u>=0?slotStat(a):"",w=stat?72:50;g.beginPath();g.roundRect(x-w/2,y-18,w,36,9);g.fillStyle=u<0?'#142d2690':'#203933';g.fill();g.strokeStyle=u<0?'#b0bb91':frameStroke(tiers[u],x,y,w)
+g.lineWidth=frameColors[tiers[u]]?3:2
+g.setLineDash(u<0?[6,5]:[]);g.stroke();g.setLineDash([])
+if(src===a||replace===a){
+ g.beginPath();g.roundRect(x-w/2-4,y-22,w+8,44,12)
+ g.strokeStyle='#ffe463';g.lineWidth=2;g.stroke()
+}
 if(u<0)txt(x,y+9,'＋','#fff8cf',24);else if(pics[u]?.naturalWidth)g.drawImage(pics[u],stat?x-32:x-11,stat?y-11:y-18,22,22);else if(shrimpId(u)){g.save();g.translate(stat?x-21:x,stat?y:y-6);g.scale(.6,.6);shrimp(0,0,u);g.restore()}
 if(u>=0){
  txt(stat?x+11:x,stat?y-2:y+14,'Lv.'+a.level,'#ffe1a4',12)
