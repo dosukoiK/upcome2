@@ -131,8 +131,8 @@ button:disabled{opacity:.55}
 <div id=bookList></div></dialog>
 <dialog id=grave aria-label="解放者の墓場">
 <h3>★ 解放者の墓場　全100面</h3>
-<p id=graveFunds></p><p id=legacyHint hidden>旧版のクリア残金は未記録です。次の通常1000面クリアから記録します。</p>
-<p>1000面クリア時の最高残金で何度でも挑戦。敵HPは通常の対応面の2倍から。EX61から徐々に上昇。EX85・90・95・100は星型が道の83％までバリアを展開。星型の撃破コインは歩兵の5倍、10面ごとにクリアコイン2倍。全制覇で虹のかけら5,000個＋塊600個！</p>
+<b style="color:#ffaf88">全100面でURの攻撃ダメージ90％減</b><p id=graveFunds></p><p id=legacyHint hidden>旧版のクリア残金は未記録です。次の通常1000面クリアから記録します。</p>
+<p>1000面クリア時の最高残金で何度でも挑戦。敵HPは通常の対応面の2倍から。EX11からさらに上昇。墓場のボスは道の70％（紫の点線）まで無敵。EX85・90・95・100は星型が道の83％までバリアを展開。星型の撃破コインは歩兵の5倍、10面ごとにクリアコイン2倍。全制覇で虹のかけら5,000個＋塊600個！</p>
 <strong>墓場専用ガチャ</strong>　<small id=poolCount></small>
 <p>EX51から星型は〈遠〉以外の通常攻撃を80％軽減。ONの仲間から均等に抽選。墓場では育成Lv.6固定。ガチャの結果は図鑑・ストックに残りません。</p>
 <section><button id=poolAll>全員ON</button><button id=poolOnly>全員OFF</button><button id=poolUr>URのみ</button></section>
@@ -433,12 +433,15 @@ $('opening').showModal()
 let path=[[240,-20],[240,48],[443,48],[443,115],[37,115],[37,182],[443,182],[443,249],[175,249],[175,282]],len=0
 const firstCorner=path[1][1]-path[0][1]
 
+function graveShield(enemy){return extra&&enemy.boss&&enemy.d<graveBarrierEnd}
 function protectedByBarrier(enemy){
+ if(extra&&enemy.boss)return graveShield(enemy)
  return enemy.armoredStar?enemy.d<len*.83:enemy.barrier&&enemy.d<barrierEnd
 }
 function starGuard(stage){return stage>=85&&stage%5===0}
 function targetable(enemy){return enemy.h>0 && enemy.d>firstCorner && !protectedByBarrier(enemy)}
 for(let i=1;i<path.length;i++)len+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1])
+const graveBarrierEnd=len*.70
 const barrierEnd=-path[0][1]+.4*(len+path[0][1])
 const segments=path.slice(1).map(([x,y],i)=>{
  const [ax,ay]=path[i],dx=x-ax,dy=y-ay
@@ -580,7 +583,7 @@ function refreshControls(){
  $('skip').disabled=!run||extra&&!delay||sparkling()||(!delay&&(wave+1)%10===0)
  $('skip').textContent=delay?'待ち時間スキップ':extra?'EX スキップ不可':'スキップ ＋1'
  $('live').hidden=!run
- if(run)$('live').textContent=delay?notice+' ｜ 次のウェーブまで '+Math.ceil(delay)+'秒':(extra?'EX '+(wave-exStart+1):'ウェーブ '+(wave+1))+((wave+1)%10===0?'　強敵戦 ×':'　迎撃中 ×')+speed
+ if(run)$('live').textContent=delay?notice+' ｜ 次のウェーブまで '+Math.ceil(delay)+'秒':(extra?'EX '+(wave-exStart+1):'ウェーブ '+(wave+1))+((wave+1)%10===0?(extra?'　ボスバリア70％ ×':'　強敵戦 ×'):'　迎撃中 ×')+speed
  if(phase==='draw'&&!free)$('action').textContent=tickets?'券1枚で回す':'30コインで回す'
  $('allTickets').hidden=phase!=='draw'||tickets<2
  if(!$('allTickets').hidden)$('allTickets').textContent='全部使う（'+tickets+'枚）'
@@ -620,7 +623,7 @@ $('allTickets').onclick=()=>{if(phase==='draw'&&tickets>=2){batch=tickets;$('act
 
 function rollSpark(list,random=Math.random){
  if(random()>=.01)return
- const pool=list.filter(a=>!a.boss)
+ const pool=list.filter(a=>!a.boss&&!a.mach)
  if(!pool.length)return
  const a=pool[Math.floor(random()*pool.length)]
  a.spark=true
@@ -654,12 +657,16 @@ function prepareWave(index){
  carry=0;fish=[];sent=[false,false];blast=null
  wave=index;elapsed=0;n=0
  spawns=createSpawns(index)
- if(!extra)rollSpark(spawns)
+ rollSpark(spawns)
  $('spark').hidden=true
 }
 function waveHP(index){
  const curve=interpolate(index+1,[[1,1],[25,1],[100,1.12],[300,1.28],[400,1.45],[600,1.22],[800,1.34],[1000,1.5]])
  return index>=400&&index<600?interpolate(index+1,[[400,4669],[500,11100],[600,20130]])*(index%10===9?1:.9):waves[index].hp*curve
+}
+function graveScale(stage){
+ const boost=stage<=10?1:interpolate(stage,[[11,1.2],[30,1.3],[60,1.4],[100,1.5]])
+ return (1+Math.max(0,stage-60)*.003)*boost
 }
 function createSpawns(index){
  const p=waves[index]
@@ -671,7 +678,7 @@ function createSpawns(index){
  const base=waveHP(extra?(index-exStart+1)*10-1:index)
  const stage=index-exStart+1
  const armoredStar=mach&&starGuard(stage)
- const difficulty=extra?1+Math.max(0,stage-60)*.003:1
+ const difficulty=extra?graveScale(stage):1
  const h=base*(extra?2:1)*difficulty*(armoredStar?1.55+(stage-85)*.028:mach?1:boss?((index+1)%100===0?24:11):heavy?2.65:1)
  return {time:i*p.interval+lane*.25,d:0,k:barrier?1:(heavy||(boss&&index>=75&&((index+1)%100===0||(index+1)%30!==10)))?2:0,b:boss||heavy,boss,mach,armoredStar,barrier:!mach&&barrier,heavy:!mach&&heavy,h,max:h,
  speed:p.speed*(mach?3.15+(index-exStart)*1.35/99:boss?.65:barrier?1.5:heavy?.78:.90)}
@@ -690,7 +697,8 @@ function powerAt(a,distance,range=actualRange(a)){
  if(shrimpId(a.u))return 1
  return distance<=range*.35?1:.65
 }
-function damage(a){return (a.level===99&&awakened[a.u]?1.55:1)*unit(a).damage*(1+(a.level-1)* .55)*(1+((extra?6:levels[a.u]||1)-1)*.05)}
+function tierPower(u){return extra&&tiers[u]==='UR'?0.1:1}
+function damage(a){return tierPower(a.u)*(a.level===99&&awakened[a.u]?1.55:1)*unit(a).damage*(1+(a.level-1)* .55)*(1+((extra?6:levels[a.u]||1)-1)*.05)}
 function upgrade(max){
  if(!src||end||phase!=='board')return
  while(src.level<99&&coin>=cost(src.level)){
@@ -716,7 +724,7 @@ function renderTraining(){
  $('training').hidden=!show
  if(!show)return
  let price=cost(src.level),full=src.level===99
- let label=names[src.u]+'　配置Lv.'+src.level
+ let label=names[src.u]+'　配置Lv.'+src.level+(tierPower(src.u)<1?'　UR攻撃−90％':'')
  if(musician(src.u)){
   const count=slots.filter(b=>attacker(b.u)&&inAura(src,b)).length
   label+='　'+(src.u===drummer?'攻撃速度':'射程')+'＋'+Math.round(100*auraValue(src))+'％　範囲内 '+count+'体'
@@ -896,7 +904,7 @@ for(let round=0;round<batch;round++){
  train()
 }
 if(batch>1){
- const dps=u=>baseUnits[u].damage*(1+((extra?6:levels[u])-1)*.05)/baseUnits[u].rate
+ const dps=u=>tierPower(u)*baseUnits[u].damage*(1+((extra?6:levels[u])-1)*.05)/baseUnits[u].rate
  const candidates=[...drawn].sort((a,b)=>baseUnits[b].tier-baseUnits[a].tier||dps(b)-dps(a))
  offer=candidates.slice(0,2).concat(candidates.slice(2).sort((a,b)=>dps(b)-dps(a)).slice(0,2))
  for(const u of [foreman,drummer,flutist])if(drawn.has(u)&&!offer.includes(u))offer.push(u)
@@ -1081,7 +1089,7 @@ function moveFish(dt){
  if(rush){
   rush.d-=155*dt
   if(stop?.hold>0&&Math.abs(rush.d-stop.d)<=12){
-   for(const a of en)if(a.h>0){
+   for(const a of en)if(a.h>0&&!graveShield(a)){
     a.h=(a.boss||a.spark||a.mach)?Math.max(0,a.h-a.max*.12):Math.max(0,a.h-a.max*.65)
     if(!a.h)a.triple=true
    }
@@ -1090,7 +1098,7 @@ function moveFish(dt){
    return
   }
   for(const a of en){
-   if(a.h<=0||a.d<rush.d-12||rush.hits.has(a))continue
+   if(a.h<=0||a.d<rush.d-12||rush.hits.has(a)||graveShield(a))continue
    rush.hits.add(a)
    a.h=(a.boss||a.spark||a.mach)?Math.max(0,a.h-a.max*.08):0
    if(!a.h&&++rush.kills===12){rush.d=0;break}
@@ -1107,7 +1115,7 @@ while(n<spawns.length&&elapsed>=spawns[n].time){
  en.push(spawned)
  if(spawned.spark){
   speed=1;$('speed').textContent='速度 ×1'
-  sparkNotice('キラキラ兵出現！ 減速・足止め無効／SSR・UR半減')
+  sparkNotice('キラキラ兵出現！ 突破で最大耐久の50％減　減速・足止め無効／SSR・UR半減')
  }
 }
 // Canvas coordinates are half the original 960px board units.
@@ -1116,7 +1124,12 @@ en.sort((a,b)=>b.d-a.d)
 moveFish(dt)
 for(const a of en){
  a.xy=pos(a.d)
- if(a.h>0&&a.d>=len){if(a.spark)sparkNotice('キラキラ兵が突破！ 城壁 −10');hp-=a.mach?5:a.spark?10:a.boss?12:a.heavy?2:1;a.h=-1}
+ if(a.h>0&&a.d>=len){
+  const loss=a.spark?capacity()/2:a.mach?5:a.boss?12:a.heavy?2:1
+  if(a.spark)sparkNotice('キラキラ兵が突破！ 城壁 −'+loss+'（最大耐久の50％）')
+  hp=Math.max(0,hp-loss)
+  a.h=-1
+ }
 }
 const attackStep=dt*attackSpeed()
 let all=pair()
@@ -1182,6 +1195,10 @@ if(wave>=50){
  const [x,y]=pos(barrierEnd),mark=[[x,y-14],[x,y+14]]
  g.save();g.setLineDash([4,3]);line(mark,4,'#293223');line(mark,2,'#ffeb88');g.restore()
 }
+if(extra&&(wave+1)%10===0){
+ const [x,y]=pos(graveBarrierEnd),mark=[[x,y-14],[x,y+14]]
+ g.save();g.setLineDash([4,3]);line(mark,5,'#4c215b');line(mark,3,'#f4acff');g.restore()
+}
 if(bg.naturalWidth)g.drawImage(bg,140,510,680,106,70,255,340,53)
 if(src&&musician(src.u)&&phase==='board'){
  g.save()
@@ -1238,7 +1255,7 @@ for(const bossLayer of [false,true])for(const a of en){
  else if(a.spark){g.strokeStyle="#fff1a3";g.lineWidth=2;g.stroke();glitter(x,y,r)}
  else if(a.boss||a.k){g.lineWidth=a.boss?2:1;g.strokeStyle=a.boss?'#ffdd54':'#282438';g.stroke()}
  if(protectedByBarrier(a)){
-  g.beginPath();g.arc(x,y,a.armoredStar?15:a.boss?23:8,0,2*Math.PI);g.fillStyle=a.armoredStar?'#71eeff55':'#fff18844';g.fill();g.strokeStyle=a.armoredStar?'#a9faff':'#fff8af';g.lineWidth=1.5;g.stroke()
+  g.beginPath();g.arc(x,y,a.armoredStar?15:a.boss?23:8,0,2*Math.PI);g.fillStyle=graveShield(a)?'#cc66ff55':a.armoredStar?'#71eeff55':'#fff18844';g.fill();g.strokeStyle=graveShield(a)?'#f4acff':a.armoredStar?'#a9faff':'#fff8af';g.lineWidth=1.5;g.stroke()
  }
  const face=a.mach?y:y-(a.k===1?.36:.08)*r,w=a.mach?6:r*(a.k===1?.57:.73)
  g.fillStyle='#101421';g.fillRect(x-w,face-r*.31,2*w,r*.62)
@@ -1280,7 +1297,7 @@ $('formation').textContent=deployed.length+'体　平均Lv.'+mean.toFixed(1)+(wa
 $('stage').textContent=extra?'EX '+(wave-exStart+1)+'/100':(wave+1)+' / 1000'
 if(extra){
  const ex=wave-exStart+1
- $('formation').textContent=starGuard(ex)?'★ バリア星出現！ 残り17％の道を〈遠〉で守ろう': '★ 解放者の墓場　'+(ex>=51?'星に〈遠〉が有効':'HP×2')+'　'+(exPower()>1?'隊長の攻撃バフ＋35％':'バフなし')
+ $('formation').textContent=starGuard(ex)?'★ バリア星出現！ 残り17％の道を〈遠〉で守ろう': '★ 墓場 UR−90％　'+(ex>=51?'星に〈遠〉が有効':'HP×'+(graveScale(ex)*2).toFixed(2))+'　'+(exPower()>1?'隊長の攻撃バフ＋35％':'バフなし')
 }
 $('life').textContent=Math.max(0,hp)+' / '+capacity()
 if($('wallDialog').open)renderWall()
