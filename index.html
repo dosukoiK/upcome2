@@ -163,7 +163,7 @@ button:disabled{opacity:.55}
 <div class=row><div class=art><canvas width=112 height=90></canvas></div><div><strong>歩兵 ・ 1面から</strong>最初の角を曲がると攻撃できます。密集したら大砲でまとめて迎撃！</div></div>
 <div class=row><div class=art><canvas width=112 height=90></canvas></div><div><strong>バリア兵 ・ 51面から</strong>歩兵の約1.67倍の速さ。道の40％地点の点線まで無敵なので、点線の先で待ち伏せしよう。</div></div>
 <div class=row><div class=art><canvas width=112 height=90></canvas></div><div><strong>上級兵 ・ 76面から</strong>歩兵の2.65倍の体力。城壁へのダメージも2倍です。</div></div>
-<p>金枠の強敵は10面ごと、大ボスは100面ごと。強敵戦では「スキップ ＋1」は使えません。</p>
+<p>金枠の強敵は10面ごと、大ボスは100面ごと。強敵戦では「スキップ ＋1」は使えません。500面からは紫の点線までボスが無敵。500面で道の50％、600面で60％、700面で70％、800面以降は80％です。</p>
 </div>
 <div hidden>
 <div class=row><div class=art><span class=guideBadge>Lv.99</span></div><div><strong>コインで配置Lv.アップ</strong>仲間をタップして「強化」。1体に集中するなら「一体MAX強化」、全員に配るなら「お任せ強化」。</div></div>
@@ -433,15 +433,19 @@ $('opening').showModal()
 let path=[[240,-20],[240,48],[443,48],[443,115],[37,115],[37,182],[443,182],[443,249],[175,249],[175,282]],len=0
 const firstCorner=path[1][1]-path[0][1]
 
-function graveShield(enemy){return extra&&enemy.boss&&enemy.d<graveBarrierEnd}
+function bossBarrierPercent(stage=wave+1){
+ if(stage%10!==0)return 0
+ if(extra)return 70
+ return stage<500?0:Math.min(80,Math.floor(stage/100)*10)
+}
+function bossShield(enemy){return enemy.boss&&enemy.d<len*(bossBarrierPercent()/100)}
 function protectedByBarrier(enemy){
- if(extra&&enemy.boss)return graveShield(enemy)
+ if(enemy.boss&&bossBarrierPercent())return bossShield(enemy)
  return enemy.armoredStar?enemy.d<len*.83:enemy.barrier&&enemy.d<barrierEnd
 }
 function starGuard(stage){return stage>=85&&stage%5===0}
 function targetable(enemy){return enemy.h>0 && enemy.d>firstCorner && !protectedByBarrier(enemy)}
 for(let i=1;i<path.length;i++)len+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1])
-const graveBarrierEnd=len*.70
 const barrierEnd=-path[0][1]+.4*(len+path[0][1])
 const segments=path.slice(1).map(([x,y],i)=>{
  const [ax,ay]=path[i],dx=x-ax,dy=y-ay
@@ -583,7 +587,7 @@ function refreshControls(){
  $('skip').disabled=!run||extra&&!delay||sparkling()||(!delay&&(wave+1)%10===0)
  $('skip').textContent=delay?'待ち時間スキップ':extra?'EX スキップ不可':'スキップ ＋1'
  $('live').hidden=!run
- if(run)$('live').textContent=delay?notice+' ｜ 次のウェーブまで '+Math.ceil(delay)+'秒':(extra?'EX '+(wave-exStart+1):'ウェーブ '+(wave+1))+((wave+1)%10===0?(extra?'　ボスバリア70％ ×':'　強敵戦 ×'):'　迎撃中 ×')+speed
+ if(run)$('live').textContent=delay?notice+' ｜ 次のウェーブまで '+Math.ceil(delay)+'秒':(extra?'EX '+(wave-exStart+1):'ウェーブ '+(wave+1))+((wave+1)%10===0?(bossBarrierPercent()?'　ボスバリア'+bossBarrierPercent()+'％ ×':'　強敵戦 ×'):'　迎撃中 ×')+speed
  if(phase==='draw'&&!free)$('action').textContent=tickets?'券1枚で回す':'30コインで回す'
  $('allTickets').hidden=phase!=='draw'||tickets<2
  if(!$('allTickets').hidden)$('allTickets').textContent='全部使う（'+tickets+'枚）'
@@ -1089,7 +1093,7 @@ function moveFish(dt){
  if(rush){
   rush.d-=155*dt
   if(stop?.hold>0&&Math.abs(rush.d-stop.d)<=12){
-   for(const a of en)if(a.h>0&&!graveShield(a)){
+   for(const a of en)if(a.h>0&&!bossShield(a)){
     a.h=(a.boss||a.spark||a.mach)?Math.max(0,a.h-a.max*.12):Math.max(0,a.h-a.max*.65)
     if(!a.h)a.triple=true
    }
@@ -1098,7 +1102,7 @@ function moveFish(dt){
    return
   }
   for(const a of en){
-   if(a.h<=0||a.d<rush.d-12||rush.hits.has(a)||graveShield(a))continue
+   if(a.h<=0||a.d<rush.d-12||rush.hits.has(a)||bossShield(a))continue
    rush.hits.add(a)
    a.h=(a.boss||a.spark||a.mach)?Math.max(0,a.h-a.max*.08):0
    if(!a.h&&++rush.kills===12){rush.d=0;break}
@@ -1195,8 +1199,9 @@ if(wave>=50){
  const [x,y]=pos(barrierEnd),mark=[[x,y-14],[x,y+14]]
  g.save();g.setLineDash([4,3]);line(mark,4,'#293223');line(mark,2,'#ffeb88');g.restore()
 }
-if(extra&&(wave+1)%10===0){
- const [x,y]=pos(graveBarrierEnd),mark=[[x,y-14],[x,y+14]]
+if(bossBarrierPercent()){
+ const d=len*(bossBarrierPercent()/100),[x,y]=pos(d)
+ const mark=pos(d+1)[0]===x?[[x-14,y],[x+14,y]]:[[x,y-14],[x,y+14]]
  g.save();g.setLineDash([4,3]);line(mark,5,'#4c215b');line(mark,3,'#f4acff');g.restore()
 }
 if(bg.naturalWidth)g.drawImage(bg,140,510,680,106,70,255,340,53)
@@ -1255,7 +1260,7 @@ for(const bossLayer of [false,true])for(const a of en){
  else if(a.spark){g.strokeStyle="#fff1a3";g.lineWidth=2;g.stroke();glitter(x,y,r)}
  else if(a.boss||a.k){g.lineWidth=a.boss?2:1;g.strokeStyle=a.boss?'#ffdd54':'#282438';g.stroke()}
  if(protectedByBarrier(a)){
-  g.beginPath();g.arc(x,y,a.armoredStar?15:a.boss?23:8,0,2*Math.PI);g.fillStyle=graveShield(a)?'#cc66ff55':a.armoredStar?'#71eeff55':'#fff18844';g.fill();g.strokeStyle=graveShield(a)?'#f4acff':a.armoredStar?'#a9faff':'#fff8af';g.lineWidth=1.5;g.stroke()
+  g.beginPath();g.arc(x,y,a.armoredStar?15:a.boss?23:8,0,2*Math.PI);g.fillStyle=bossShield(a)?'#cc66ff55':a.armoredStar?'#71eeff55':'#fff18844';g.fill();g.strokeStyle=bossShield(a)?'#f4acff':a.armoredStar?'#a9faff':'#fff8af';g.lineWidth=1.5;g.stroke()
  }
  const face=a.mach?y:y-(a.k===1?.36:.08)*r,w=a.mach?6:r*(a.k===1?.57:.73)
  g.fillStyle='#101421';g.fillRect(x-w,face-r*.31,2*w,r*.62)
