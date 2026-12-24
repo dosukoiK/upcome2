@@ -193,12 +193,17 @@ button:disabled{opacity:.55}
 <dialog id=credits>制作　エビエージェンシー<br>代表　ドスコイＫ<p>相棒　チャットGPT<br>相棒のマブダチ　codex<br>仮採用　カズヒロ<br>テストプレイ　DT　山本<br>and YOU</p><p>通常戦　8-bit - Jester Battle<br>HydroGene（CC0）<br>強敵戦　8-bit Danger Strong Boss<br>HydroGene（CC0）<br>100面ごと　8bit Action Final Boss Battle / Climax<br>MintoDog（CC0）</p><button onclick="this.parentNode.close()">戻る</button></dialog>
 <dialog id=codeDialog><p id=confirmLabel></p><section><button autofocus onclick="$('codeDialog').close()">やめる</button><button class=gold id=confirmCode>交換する</button></section></dialog>
 <dialog id=shop><div id=shopTop><button style="float:right" onclick="$('shop').close()">閉じる</button><h3>🌈 虹ショップ</h3><b id=wallet></b><section><button id=convert>かけら10 → 塊1</button><button id=convertAll>全部交換</button></section><small id=shopTip></small></div>
-<div id=codeShop hidden><b>1000面クリア特典</b><div>『エビ部屋への誘い』</div><small>下のエビエージェンーを素早く5回タップで、エビ部屋に行けるぞ！<br>さらに秘密のコードを販売開始！</small><div id=codeList></div></div>
+<div id=codeShop hidden><b>1000面クリア特典</b><div>『エビ部屋への誘い』</div><small>下のエビエージェンーを素早く5回タップで、エビ部屋に行けるぞ！<br>さらに秘密のコードを販売開始！</small><p id=codePrice style="color:#ffda92;font-size:14px"></p><div id=codeList></div></div>
 <p>解放するとガチャに追加。ON／OFFで出現設定</p><div id=roster></div></dialog><dialog id=single><b>一体MAX強化</b>強化するキャラを選択<div id=targets></div><button onclick="this.parentNode.close()">閉じる</button></dialog>
 <dialog id=exchange><b>ストック交換所</b><p>ガチャで引いた数を貯め、解放済みURから1体を抽選。未入手を優先します。</p><div id=stocks></div><p id=info></p><section><button id=placeNow class=gold>今すぐ配置</button><button id=later onclick="this.closest('dialog').close()">閉じる</button></section></dialog>
 <dialog id=wipe><b>データリセット</b><p>このブラウザの続編の育成Lv.・最高到達面・虹素材・解放キャラ・墓場の最高残金・ストック・保留中のURと現在の挑戦をすべて消します。元に戻せません。</p><section><button autofocus onclick="this.closest('dialog').close()">キャンセル</button><button id=erase>すべて消す</button></section></dialog><dialog id=dismiss><b id=who></b><p>配置Lv.は失われます。育成Lv.と解放状態は残ります。</p><section><button autofocus onclick="this.closest('dialog').close()">キャンセル</button><button id=confirmRemoval>除名する</button></section></dialog><dialog id=wallDialog><b id=wallLabel></b><p>現在耐久と最大耐久が4ずつ増加。<br>今回の挑戦中のみ有効です。</p><section><button id=wallUp class=gold></button><button onclick="this.closest('dialog').close()">閉じる</button></section></dialog><main><header><button id=music>♫</button><button id=title>上から来るぞ！<br>気をつけろ！２</button><button onclick="openBook()">図鑑</button><button onclick="openShop()">虹ショップ</button><button onclick="openGuide()">遊び方</button></header><div id=rain></div><div id=spark role=status hidden style="color:#ffe294;background:#422c17;border-radius:8px;padding:5px;font-size:13px"></div><div id=result hidden></div>
 <div id=stats><div>ステージ<b id=stage></b></div><button id=wallBtn>城壁強化 ＋<b id=life></b></button><div>コイン<b id=money></b></div><div>攻撃範囲<b id=mode></b></div></div><canvas id=c width=960 height=616></canvas>
-<div id=earned role=status hidden></div><div id=formation style="font-size:12px;color:#e6d3a4;margin:4px 0"></div><b id=live hidden></b><article><button class=gold id=action></button><button id=roll hidden><span id=mini aria-hidden=true></span>ガチャを開く</button><div id=heading></div><div id=msg></div><div style="clear:both"></div><section id=ticketRow><b id=ticketLabel></b><button id=exchangeBtn>交換所</button><button id=allTickets hidden>全部使う</button></section><div id="gacha" class="gacha" hidden>
+<div id=earned role=status hidden></div><div id=formation style="font-size:12px;color:#e6d3a4;margin:4px 0"></div><b id=live hidden></b>
+<div id=eventNote hidden role=status style="color:#ffdc87;font-size:14px;padding:5px"></div>
+<div id=pact hidden style="background:#352138;border:1px solid #e5a9eb;padding:9px;border-radius:12px;color:#ffe4ff">
+<b id=pactRange></b><br>敵HP ×2 ／ 撃破時の虹素材 ×5<br>
+<small>次のウェーブ開始で自動見送り</small>
+<section><button id=decline>見送る</button><button class=gold id=agree>契約する</button></section></div><article><button class=gold id=action></button><button id=roll hidden><span id=mini aria-hidden=true></span>ガチャを開く</button><div id=heading></div><div id=msg></div><div style="clear:both"></div><section id=ticketRow><b id=ticketLabel></b><button id=exchangeBtn>交換所</button><button id=allTickets hidden>全部使う</button></section><div id="gacha" class="gacha" hidden>
   <div class="machine-stage"><div class="machine" aria-hidden="true">
     <div class="dome"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="machine-base"><b></b><span></span></div>
@@ -347,7 +352,7 @@ function convert(all){
 }
 $('convert').onclick=()=>convert(false)
 $('convertAll').onclick=()=>convert(true)
-const codeCost=300
+const codePrices=[300,500,1000,2000]
 wallet.codes??=[]
 function knowsCode(i){
  return wallet.codes.includes(i)||wallet.ebi.includes(i)
@@ -357,6 +362,11 @@ function renderCodes(){
  list.replaceChildren()
  $('codeShop').hidden=wallet.cleared<1000
  if(wallet.cleared<1000)return
+ const order=wallet.codes.length
+ const codeCost=codePrices[order]
+ const price=codeCost?.toLocaleString('ja-JP')
+ $('codePrice').textContent=ebiNames.every((_,i)=>knowsCode(i))?'全コード取得済み':
+  '次の交換は'+(order+1)+'体目。どのキャラでも虹の塊'+price+'個。再入力は無料です。'
  ebiNames.forEach((name,i)=>{
   const row=document.createElement('div'),label=document.createElement('div')
   row.className='item'
@@ -369,13 +379,13 @@ function renderCodes(){
   }else{
    const btn=document.createElement('button')
    btn.className='gold'
-   btn.textContent='塊'+codeCost+'個で交換'
+   btn.textContent='塊'+price+'個で交換'
    btn.disabled=wallet.gems<codeCost
    btn.onclick=()=>{
-    $('confirmLabel').textContent=name+'の秘密のコードを虹の塊'+codeCost+'個で交換しますか？'
+    $('confirmLabel').textContent=name+'の秘密のコードを虹の塊'+price+'個で交換しますか？'
     $('confirmCode').onclick=()=>{
      $('codeDialog').close()
-     if(wallet.cleared<1000||wallet.gems<codeCost||knowsCode(i))return
+     if(wallet.codes.length!==order||wallet.cleared<1000||wallet.gems<codeCost||knowsCode(i))return
      wallet.gems-=codeCost
      wallet.codes.push(i)
      saveWallet()
@@ -425,8 +435,9 @@ function grant(bits,gems){
 }
 function bossReward(){
  let gems=(wave+1)%20===0?1:0,bits=gems?0:10
+ bits*=multiplier();gems*=multiplier()
  grant(bits,gems)
- $('result').hidden=false;$('result').textContent='強敵撃破！ '+(gems?'虹の塊 ＋1':'虹のかけら ＋10')
+ $('result').hidden=false;$('result').textContent='強敵撃破！ '+(gems?'虹の塊 ＋'+gems:'虹のかけら ＋'+bits)
 }
 const bg=new Image;bg.src='battlefield.png';g.scale(2,2)
 $('opening').showModal()
@@ -587,7 +598,7 @@ function refreshControls(){
  $('skip').disabled=!run||extra&&!delay||sparkling()||(!delay&&(wave+1)%10===0)
  $('skip').textContent=delay?'待ち時間スキップ':extra?'EX スキップ不可':'スキップ ＋1'
  $('live').hidden=!run
- if(run)$('live').textContent=delay?notice+' ｜ 次のウェーブまで '+Math.ceil(delay)+'秒':(extra?'EX '+(wave-exStart+1):'ウェーブ '+(wave+1))+((wave+1)%10===0?(bossBarrierPercent()?'　ボスバリア'+bossBarrierPercent()+'％ ×':'　強敵戦 ×'):'　迎撃中 ×')+speed
+ if(run)$('live').textContent=delay?notice+' ｜ 次のウェーブまで '+Math.ceil(delay)+'秒':(extra?'EX '+(wave-exStart+1):'ウェーブ '+(wave+1))+((wave+1)%10===0?(bossBarrierPercent()?'　ボスバリア'+bossBarrierPercent()+'％ ×':'　強敵戦 ×'):'　迎撃中 ×')+speed+(multiplier()===5?' ｜ 契約中 〜'+pactEnd+'面':'')
  if(phase==='draw'&&!free)$('action').textContent=tickets?'券1枚で回す':'30コインで回す'
  $('allTickets').hidden=phase!=='draw'||tickets<2
  if(!$('allTickets').hidden)$('allTickets').textContent='全部使う（'+tickets+'枚）'
@@ -609,6 +620,7 @@ function finishWave(skip){
  if(!skip&&(!extra||wave<999))hp=Math.min(capacity(),hp+3)
  if(wave===waves.length-1){end=true;return}
  delay=5
+ offerPact()
  notice=extra?'EX突破 ＋'+reward.toLocaleString()+'コイン・券＋1':(skip?'スキップ':'突破')+' ＋'+reward+'コイン・券＋1'
  if(extra&&starGuard(wave-exStart+2))notice='次はバリア星！ 城壁前に〈遠〉を配置'
  refreshControls()
@@ -634,7 +646,7 @@ function rollSpark(list,random=Math.random){
  a.h=a.max*=30
  a.speed*=1.5
 }
-function sparkling(){return en.some(a=>a.spark&&a.h>0)}
+function sparkling(){return en.some(a=>(a.spark||a.kind==='gold'||a.kind==='mimic'||a.kind==='thief')&&a.h>0)}
 function sparkHit(u,o){
  return o.spark&&['SSR','UR'].includes(tiers[u])?.5:1
 }
@@ -643,7 +655,7 @@ function sparkNotice(message){
  $('spark').textContent=message
 }
 function sparkReward(){
- const bits=100+Math.floor(Math.random()*401)
+ const bits=(100+Math.floor(Math.random()*401))*multiplier()
  grant(bits,0)
  sparkNotice('キラキラ兵撃破！ 虹のかけら ＋'+bits)
 }
@@ -657,11 +669,107 @@ function glitter(x,y,r){
   box(dx-1,dy-size,2,size*2,'#fff')
  }
 }
+let pactEnd=0
+function multiplier(){return !extra&&wave<pactEnd?5:1}
+function offerPact(){
+ if(extra||wave===999||(wave+1)%100)return
+
+ $('pactRange').textContent='呪いの契約 ｜ '+(wave+2)+'〜'+(wave+101)+'面'
+ $('pact').hidden=false
+}
+$('agree').onclick=()=>{
+ if(!delay||$('pact').hidden)return
+ pactEnd=wave+101
+ $('pact').hidden=true
+ notice='契約成立！ '+pactEnd+'面まで敵HP×2・撃破時の虹×5'
+}
+$('decline').onclick=()=>$('pact').hidden=true
+function eventNote(text){
+ $('eventNote').hidden=false
+ $('eventNote').textContent=text
+}
+const events={
+ chest:'宝箱出現！ 撃破でコインか虹のかけら',
+ gold:'黄金のエビ出現！ 逃げても城壁は無傷',
+ medic:'賞金首・衛生兵 ｜ 周囲の敵を回復',
+ chief:'賞金首・指揮官 ｜ 周囲の敵を加速',
+ thief:'賞金首・盗賊 ｜ コインを奪って逃走'
+}
+function rollEvent(list,rand=Math.random){
+ const roll=rand()
+ if(roll>=.1201)return
+ const pool=list.filter(a=>!a.boss&&!a.spark&&!a.mach&&!a.heavy&&!a.barrier)
+ if(!pool.length)return
+ const a=pool[Math.floor(rand()*pool.length)]
+ a.kind=roll<.0001?'gold':roll<.0501?'chest':['medic','chief','thief'][Math.floor(rand()*3)]
+ a.h=a.max*=a.kind==='gold'?5:a.kind==='chest'?1.5:3
+ a.mimic=a.kind==='chest'&&rand()<.1
+}
+function arrive(a){
+ if(a.kind==='thief'){
+  a.loot=Math.floor(coin*.05)
+  coin-=a.loot;a.speed*=1.65
+ }
+ eventNote(events[a.kind]+(a.loot?' −'+a.loot.toLocaleString():''))
+}
+function aura(dt){
+ const leader=en.find(a=>a.kind==='chief'||a.kind==='medic')
+ if(!leader)return null
+ if(leader.kind==='chief')return leader
+ for(const a of en)if(a!==leader&&a.h>0&&Math.abs(a.d-leader.d)<100)a.h=Math.min(a.max,a.h+a.max*.05*dt)
+ return null
+}
+function eventKill(a){
+ if(a.mimic){
+  a.kind='mimic';a.mimic=false;a.h=a.max;a.speed*=3;a.slow=0
+  eventNote('ミミックだ！ 城壁に向かって猛ダッシュ！')
+  return false
+ }
+ if(a.kind==='gold'){
+  grant(0,100);eventNote('黄金のエビ撃破！ 虹の塊 ＋100')
+ }else if(a.kind==='chest'||a.kind==='mimic'){
+  if(Math.random()<.5){
+   const amount=payout(waves[wave].reward,wave)*5
+   coin+=amount;eventNote('宝箱獲得！ ＋'+amount.toLocaleString()+'コイン')
+  }else{
+   const bits=50*multiplier()
+   grant(bits,0);eventNote('宝箱獲得！ 虹のかけら ＋'+bits)
+  }
+ }else{
+  const bits=20*multiplier()
+  coin+=a.loot||0;grant(bits,0)
+  eventNote('賞金首撃破！ かけら ＋'+bits+(a.loot?'　コイン回収 ＋'+a.loot.toLocaleString():''))
+ }
+ return true
+}
+const pixels={
+ gold:['gg....gg...','..ggggggg..','...gkggggg.','....www..gg','.....ggg.gg','.gg......gg','gggg...ggg.','.gg.ggggg..','..ggggg....'],
+ chest:['.ggggggggg.','grrrrrrrrrg','grrrrrrrrrg','ggggggggggg','rrrrgkgrrrr','rrrrgggrrrr','ggggggggggg'],
+ mimic:['.rrrrrrrrr.','rrwrrrrrwrr','kkkkkkkkkkk','kwkwkwkwkwk','kkkkkrkkkkr','rkwkwrwkwkr','gggggrggggg','.....rr....'],
+ medic:['...wwwww...','..wwwrwww..','..wwrrrww..','..wwwrwww..','..wwwwwww..','..kkwkwkk..','...wwwww...'],
+ chief:['..g..g..g..','..ggggggg..','..grrrrrg..','..kkkkkkk..','..kwkkkwk..','...rrrrr...','..ggggggg..'],
+ thief:['....vvv....','...vvvvv...','..vvvvvvv..','..kkwkwkk..','..vvvvvvvgg','...vvvv.ggg','..vv..vv.gg']
+}
+function eventSprite(a,x,y){
+ const rows=pixels[a.kind],colors={g:'#ffce38',k:'#19142b',w:'#fffce5',r:'#e34135',v:'#bb84ff'}
+ if(a.kind==='gold')glitter(x,y,12)
+ for(const outline of [true,false])rows.forEach((row,j)=>{
+  for(let i=0;i<row.length;i++)if(row[i]!=='.'){
+   const pad=outline?1:0
+   box(x-11+i*2-pad,y-8+j*2-pad,2+pad*2,2+pad*2,outline?'#24162b':colors[row[i]])
+  }
+ })
+ box(x-10,y-12,20,2,'#291e26');box(x-10,y-12,20*a.h/a.max,2,'#9fff91')
+}
+
 function prepareWave(index){
+ $('pact').hidden=$('eventNote').hidden=true
  carry=0;fish=[];sent=[false,false];blast=null
  wave=index;elapsed=0;n=0
  spawns=createSpawns(index)
  rollSpark(spawns)
+ rollEvent(spawns)
+ if(multiplier()===5)for(const a of spawns)a.h=a.max*=2
  $('spark').hidden=true
 }
 function waveHP(index){
@@ -749,6 +857,9 @@ function renderTraining(){
  $('up').disabled=$('maxup').disabled=full||coin<price
 }
 function reset(){
+ pactEnd=0
+ activeEbi.clear()
+ ebiInput=''
  document.body.classList.toggle('extra',extra)
  $('exTrial').hidden=wallet.cleared<1000||extra||!!run||(!free&&!end)
  $('backNormal').hidden=!extra
@@ -765,7 +876,7 @@ slots=Array.from({length:12},(_,i)=>({x:100+i%4*93,y:81.5+67*Math.floor(i/4),u:-
 en=[];fish=[];shots=[];wallLevel=1;hp=36;coin=extra?(wallet.exCoins??0):0;t=n=fever=0;run=end=used=false;src=null;held=-1;free=true;queue=[];clearTimeout(timer);$('start').textContent='迎撃開始';showMachine()}
 function say(s){$('msg').textContent=s}
 function pick(i){
- if(end)return
+ if(end||!activeEbi.has(i-6))return
  src=slots.find(a=>a.u===i)
  if(!src){queue=[i];nextUnit();return}
  held=i;say(names[i]+'の移動・交換先をタップ')
@@ -802,12 +913,13 @@ const ebiCodes=['ABAAA','ABABB','EEDAC','EEDEC']
 const ebiNames=['エビ社員A','エビ社員B','カツオブシマン','イリコダシマン']
 const ebiHints=['エビエージェンーＡ級エージェント','エビエージェンーブルーエージェント','良い出汁','良い出来']
 wallet.ebi??=[]
+const activeEbi=new Set()
 let ebiInput=''
 function updateSecret(){
  const buttons=$('secret').children
  
- ebiNames.forEach((_,i)=>buttons[i].hidden=!wallet.ebi.includes(i))
- $('secret').style.display=phase==='board'&&wallet.ebi.length?'flex':'none'
+ ebiNames.forEach((_,i)=>buttons[i].hidden=!activeEbi.has(i))
+ $('secret').style.display=phase==='board'&&activeEbi.size?'flex':'none'
 }
 function drawEbi(message){
  Array.from($('ebiSlots').children).forEach((cell,i)=>{
@@ -815,7 +927,7 @@ function drawEbi(message){
   cell.classList.toggle('current',i===ebiInput.length)
  })
  $('ebiStatus').textContent=message||'5文字目で自動判定。'+(run?'戦闘は進行中です。':'')
- $('ebiCount').textContent='解放済み　'+wallet.ebi.length+'体　・　初期配置後に使用可能'
+ $('ebiCount').textContent='今回の挑戦で有効　'+activeEbi.size+'体｜初期配置後に使用可能。リトライ時は再入力してね。'
  $('ebiUndo').disabled=$('ebiClear').disabled=!ebiInput
 }
 $('ebiClear').onclick=()=>{ebiInput='';drawEbi()}
@@ -828,9 +940,12 @@ $('ebiKeys').onclick=e=>{
  if(ebiInput.length<5)return drawEbi()
  const i=ebiCodes.indexOf(ebiInput)
  if(i<0)return drawEbi('コマンドが違います。\n次の文字で入力し直せます。')
- const known=wallet.ebi.includes(i)
- if(!known){wallet.ebi.push(i);saveWallet();updateSecret()}
- drawEbi(ebiNames[i]+(known?' は解放済み':' 解放！')+'\n'+(saveError?'保存できませんでした':ebiHints[i]))
+ const known=activeEbi.has(i)
+ activeEbi.add(i)
+ if(!wallet.ebi.includes(i)){wallet.ebi.push(i);saveWallet()}
+ updateSecret()
+ refreshFish()
+ drawEbi(ebiNames[i]+(known?' は今回すでに有効':' 今回の挑戦で解放！')+'\n'+(saveError?'保存できませんでした':ebiHints[i]))
 }
 let lastTap=0,tapButton=null
 document.addEventListener('click',event=>{
@@ -1056,7 +1171,7 @@ function openBook(){
  list.scrollTop=0
 }
 function canLaunch(i){
- return wallet.ebi.includes(i+2)&&run&&!delay&&!end&&!sent[i]&&phase==='board'
+ return activeEbi.has(i+2)&&run&&!delay&&!end&&!sent[i]&&phase==='board'
 }
 function launch(i){
  if(!canLaunch(i))return
@@ -1085,7 +1200,7 @@ function moveFish(dt){
    if(lead){
     stop.d=Math.min(len,lead.d+12)
     stop.hold=6
-    say(wallet.ebi.includes(2)&&!sent[0]?'足止め中！ カツオ出撃で大爆発！':'煮干し大渋滞！ 6秒間足止め')
+    say(activeEbi.has(2)&&!sent[0]?'足止め中！ カツオ出撃で大爆発！':'煮干し大渋滞！ 6秒間足止め')
    }
   }
   if(stop.hold>0)for(const a of en)if(!a.spark&&!a.mach)a.d=Math.min(a.d,stop.d-12)
@@ -1117,19 +1232,22 @@ elapsed+=dt
 while(n<spawns.length&&elapsed>=spawns[n].time){
  const spawned=spawns[n++]
  en.push(spawned)
+ if(spawned.kind)arrive(spawned)
  if(spawned.spark){
   speed=1;$('speed').textContent='速度 ×1'
   sparkNotice('キラキラ兵出現！ 突破で最大耐久の50％減　減速・足止め無効／SSR・UR半減')
  }
 }
 // Canvas coordinates are half the original 960px board units.
-for(const a of en)a.d+=dt*a.speed*.5*(!a.spark&&!a.mach&&a.slow>t?.47:1)
+const chief=aura(dt)
+for(const a of en)a.d+=dt*a.speed*.5*(chief&&a!==chief&&Math.abs(chief.d-a.d)<100?1.4:1)*(!a.spark&&!a.mach&&a.slow>t?.47:1)
 en.sort((a,b)=>b.d-a.d)
 moveFish(dt)
 for(const a of en){
  a.xy=pos(a.d)
  if(a.h>0&&a.d>=len){
-  const loss=a.spark?capacity()/2:a.mach?5:a.boss?12:a.heavy?2:1
+  if(a.kind)eventNote(({gold:'黄金のエビは海へ帰った！ 城壁は無傷',chest:'宝箱が通り過ぎた…',mimic:'ミミックが突破！ 城壁 −5',thief:'盗賊が逃げ切った！'})[a.kind]||'賞金首が突破！')
+  const loss=['gold','chest'].includes(a.kind)?0:a.kind==='mimic'?5:a.spark?capacity()/2:a.mach?5:a.boss?12:a.heavy?2:1
   if(a.spark)sparkNotice('キラキラ兵が突破！ 城壁 −'+loss+'（最大耐久の50％）')
   hp=Math.max(0,hp-loss)
   a.h=-1
@@ -1159,7 +1277,7 @@ for(let o of en){
  shots.push([a.x,a.y,...pos(o.d),accent?"#fff481":colors[u],t+.09])
 }}
 if((wave+1)%100===0&&en.some(a=>a.boss&&a.h<=a.max*.3))music.finish()
-for(let a of en)if(a.h===0){if(a.boss)bossReward();if(a.spark)sparkReward();a.paid=true;coin+=payout(drop(a),wave)*(a.spark?100:1)*(a.triple?2:1)}
+for(let a of en)if(a.h===0){if(a.kind&&!eventKill(a))continue;if(a.boss)bossReward();if(a.spark)sparkReward();a.paid=true;coin+=payout(drop(a),wave)*(a.spark?100:1)*(a.triple?2:1)}
 en=en.filter(a=>a.h>0);shots=shots.filter(s=>s[5]>t)
 if(hp>0&&n===spawns.length&&!en.length){
  finishWave(false)
@@ -1242,6 +1360,7 @@ for(const bossLayer of [false,true])for(const a of en){
  if(a.boss!==bossLayer)continue
  const [px,y]=pos(a.d),r=a.mach?12:a.boss?15:a.spark?10:[3.5,5,9][a.k]
  const x=px+Math.sin(t*(a.boss?6:[10,14,8][a.k])+a.time*17)*(a.boss?1.6:1)
+ if(a.kind){eventSprite(a,x,y);continue}
  g.fillStyle='#252d2388';g.fillRect(x-r,y+r*.56,2*r,r)
  g.fillStyle=a.spark?'hsl('+performance.now()/5%360+',95%,65%)':['#52dbff','#ffda14','#ff524c'][a.k];g.beginPath()
  if(a.mach){
