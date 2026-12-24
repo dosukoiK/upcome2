@@ -248,9 +248,25 @@ function supportFor(a){
  return {haste,reach,rhythm}
 }
 function actualRange(a){return unit(a).range*(1+supportFor(a).reach)}
+// Ver.0.48 starts a new save. Older tabs can only write to the retired keys.
+const levelsKey='upcome2.levels.v2'
+try{
+ let removed=false
+ for(const key of ['upcome2.rainbow.v1','upcome2.levels']){
+  if(localStorage.getItem(key)===null)continue
+  localStorage.removeItem(key)
+  removed=true
+ }
+ if(removed&&!localStorage.getItem('upcome2.rainbow.v2')&&!localStorage.getItem(levelsKey)){
+  const info=document.createElement('p')
+  info.id='resetNotice'
+  info.textContent='Ver.0.48で全プレイヤーの記録・育成・虹素材・解放状況をリセットしました。1面からのスタートです。'
+  document.querySelector('#opening h2').after(info)
+ }
+}catch{}
 const levels=Array(baseUnits.length).fill(0)
 try{
- const saved=JSON.parse(localStorage.getItem('upcome2.levels'))
+ const saved=JSON.parse(localStorage.getItem(levelsKey))
  levels.forEach((_,i)=>{if(Number.isInteger(saved?.[i])&&saved[i]>0&&saved[i]<=6)levels[i]=saved[i]})
 }catch{}
 function train(){
@@ -258,7 +274,7 @@ function train(){
  for(const u of offer)if(baseUnits[u].tier<5)wallet.stock[baseUnits[u].tier]++
  saveWallet()
  for(const u of offer)levels[u]=Math.min(6,levels[u]+1)
- try{localStorage.setItem('upcome2.levels',JSON.stringify(levels))}catch{}
+ try{localStorage.setItem(levelsKey,JSON.stringify(levels))}catch{}
 }
 const pics=baseUnits.map((unit,i)=>{
  if(!unit)return null
@@ -284,7 +300,7 @@ function frameStroke(tier,x,y,w){
  return gradient
 }
 const shrimpId=u=>u===6||u===7
-const saveKey='upcome2.rainbow.v1'
+const saveKey='upcome2.rainbow.v2'
 let wallet={bits:0,gems:0,owned:[],off:[],best:0,stock:[0,0,0,0,0],pending:null},saveError=false
 try{Object.assign(wallet,JSON.parse(localStorage.getItem(saveKey)))}catch{saveError=true}
 wallet.cleared=Math.max(wallet.cleared||0,(wallet.best||0)-1)
@@ -1516,7 +1532,7 @@ function renderExchange(){
  const u=pool[Math.floor(Math.random()*pool.length)]
  wallet.pending=u;wallet.stock[i]-=rate;levels[u]=Math.min(6,levels[u]+1)
  saveWallet()
- try{localStorage.setItem('upcome2.levels',JSON.stringify(levels))}catch{}
+ try{localStorage.setItem(levelsKey,JSON.stringify(levels))}catch{}
  renderExchange()
  }
  row.append(b);$('stocks').append(row)
@@ -1533,7 +1549,7 @@ $('placeNow').onclick=()=>{
 }
 $('resetBtn').onclick=()=>$('wipe').showModal()
 $('erase').onclick=()=>{
- try{localStorage.removeItem(saveKey);localStorage.removeItem('upcome2.music');localStorage.removeItem('upcome2.levels');location.reload()}
+ try{localStorage.removeItem(saveKey);localStorage.removeItem('upcome2.music');localStorage.removeItem(levelsKey);location.reload()}
  catch{toolNote('保存データを消去できませんでした');$('wipe').close()}
 }
 const miniature=document.querySelector('#gacha .machine').cloneNode(true)
