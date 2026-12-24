@@ -251,17 +251,9 @@ function actualRange(a){return unit(a).range*(1+supportFor(a).reach)}
 // Ver.0.48 starts a new save. Older tabs can only write to the retired keys.
 const levelsKey='upcome2.levels.v2'
 try{
- let removed=false
  for(const key of ['upcome2.rainbow.v1','upcome2.levels']){
   if(localStorage.getItem(key)===null)continue
   localStorage.removeItem(key)
-  removed=true
- }
- if(removed&&!localStorage.getItem('upcome2.rainbow.v2')&&!localStorage.getItem(levelsKey)){
-  const info=document.createElement('p')
-  info.id='resetNotice'
-  info.textContent='Ver.0.48で全プレイヤーの記録・育成・虹素材・解放状況をリセットしました。1面からのスタートです。'
-  document.querySelector('#opening h2').after(info)
  }
 }catch{}
 const levels=Array(baseUnits.length).fill(0)
